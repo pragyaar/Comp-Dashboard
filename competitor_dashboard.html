@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EB5 United — Competitor Intelligence</title>
+<style>
+  :root {
+    --navy:       #0d1f3c;
+    --navy-mid:   #162d52;
+    --navy-light: #1e3d6e;
+    --gold:       #c9a84c;
+    --gold-light: #e6c96a;
+    --gold-pale:  #fdf6e3;
+    --white:      #ffffff;
+    --off:        #f7f8fa;
+    --gray-light: #e8edf4;
+    --gray-mid:   #b0bdd0;
+    --gray-text:  #5a6a82;
+    --red:        #c0392b;
+    --red-light:  #fdecea;
+    --amber:      #d97706;
+    --amber-light:#fffbeb;
+    --green:      #15803d;
+    --green-light:#f0fdf4;
+    --purple:     #7c3aed;
+    --purple-light:#f5f3ff;
+    --font:       'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--off); color: var(--navy); font-size: 14px; line-height: 1.6; }
+
+  /* ── HEADER ── */
+  .hdr { background: linear-gradient(135deg,var(--navy),var(--navy-light)); padding: 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+  .hdr-inner { max-width: 1400px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-mark { width: 42px; height: 42px; background: linear-gradient(135deg,var(--gold),var(--gold-light)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; color: var(--navy); flex-shrink: 0; }
+  .logo-text .brand { font-size: 18px; font-weight: 700; color: var(--white); }
+  .logo-text .sub { font-size: 10px; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1.5px; }
+  .tih-chip { background: rgba(201,168,76,0.2); border: 1px solid var(--gold); color: var(--gold-light); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+  .tabs { display: flex; gap: 3px; background: rgba(255,255,255,0.08); border-radius: 8px; padding: 4px; }
+  .tab { background: transparent; border: none; color: var(--gray-mid); padding: 7px 15px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.2s; white-space: nowrap; }
+  .tab:hover { color: var(--white); background: rgba(255,255,255,0.1); }
+  .tab.active { background: var(--gold); color: var(--navy); font-weight: 800; }
+  .hdr-date { color: var(--gray-mid); font-size: 11px; text-align: right; }
+
+  /* ── LAYOUT ── */
+  .main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── SECTION HEADERS ── */
+  .sh { display: flex; align-items: center; gap: 12px; margin: 32px 0 20px; }
+  .sh:first-child { margin-top: 0; }
+  .sh h2 { font-size: 16px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+  .sh .line { flex: 1; height: 1px; background: var(--gray-light); }
+  .sh .badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px; border-radius: 20px; background: var(--gold-pale); color: var(--navy); white-space: nowrap; }
+
+  /* ── EXEC SUMMARY ── */
+  .exec { background: linear-gradient(135deg,var(--navy),var(--navy-mid)); border-radius: 12px; padding: 26px 32px; color: var(--white); margin-bottom: 28px; position: relative; overflow: hidden; }
+  .exec::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg,var(--gold),var(--gold-light)); }
+  .exec-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--gold-light); margin-bottom: 10px; }
+  .exec p { font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.88); max-width: 960px; }
+  .exec strong { color: var(--gold-light); }
+
+  /* ── STAT GRID ── */
+  .stat-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; margin-bottom: 28px; }
+  .stat { background: var(--white); border-radius: 10px; padding: 18px 20px; border: 1px solid var(--gray-light); box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+  .stat.gold { border-color: var(--gold); }
+  .stat.red  { border-color: var(--red); }
+  .stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-text); margin-bottom: 6px; }
+  .stat-val { font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1; }
+  .stat.gold .stat-val { color: var(--gold); }
+  .stat.red  .stat-val { color: var(--red); }
+  .stat-sub { font-size: 11px; color: var(--gray-text); margin-top: 5px; }
+
+  /* ── DEAL COMPETITION MATRIX (Overview) ── */
+  .deal-matrix { background: var(--white); border-radius: 12px; border: 1px solid var(--gray-light); overflow: hidden; margin-bottom: 28px; }
+  .dm-row { display: grid; grid-template-columns: 160px 1fr 100px 100px 120px; border-bottom: 1px solid var(--gray-light); }
+  .dm-row:last-child { border-bottom: none; }
+  .dm-row.header { background: var(--navy); }
+  .dm-row.header .dm-cell { color: var(--gold-light); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; padding: 10px 14px; }
+  .dm-row.tih-row { background: var(--gold-pale); }
+  .dm-cell { padding: 12px 14px; border-right: 1px solid var(--gray-light); font-size: 13px; vertical-align: top; }
+  .dm-cell:last-child { border-right: none; }
+  .dm-firm { font-weight: 700; color: var(--navy); }
+  .dm-project { color: var(--gray-text); font-size: 11px; margin-top: 2px; }
+  .competition-pill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; }
+  .cp-direct   { background: var(--red-light);    color: var(--red);    }
+  .cp-moderate { background: var(--amber-light);  color: var(--amber);  }
+  .cp-indirect { background: var(--gray-light);   color: var(--gray-text); }
+  .cp-us       { background: var(--gold-pale);    color: #78350f;       }
+
+  /* ── MATCH-UP TABLE ── */
+  .matchup { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .matchup th { background: var(--navy); color: var(--gold-light); padding: 10px 14px; text-align: left; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; position: sticky; top: 55px; z-index: 1; }
+  .matchup th.tih-col { background: #78350f; color: var(--gold-light); }
+  .matchup td { padding: 11px 14px; border-bottom: 1px solid var(--gray-light); vertical-align: top; }
+  .matchup tr:last-child td { border-bottom: none; }
+  .matchup tr:hover td { background: var(--off); }
+  .matchup td.tih-col { background: var(--gold-pale); font-weight: 700; color: var(--navy); }
+  .matchup .row-label { font-weight: 700; color: var(--navy); background: var(--off); font-size: 12px; }
+  .win  { color: var(--green); font-weight: 700; }
+  .lose { color: var(--red);   font-weight: 700; }
+  .tie  { color: var(--amber); font-weight: 600; }
+  .na   { color: var(--gray-mid); font-style: italic; }
+
+  /* ── BATTLECARD ── */
+  .bc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+  .bc { background: var(--white); border-radius: 12px; border: 1px solid var(--gray-light); overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+  .bc-header { padding: 16px 20px; border-bottom: 1px solid var(--gray-light); display: flex; align-items: center; justify-content: space-between; }
+  .bc-name { font-size: 16px; font-weight: 800; color: var(--navy); }
+  .bc-project { font-size: 12px; color: var(--gray-text); margin-top: 2px; }
+  .bc-threat { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
+  .th-high { background: var(--red-light); color: var(--red); }
+  .th-med  { background: var(--amber-light); color: var(--amber); }
+  .bc-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
+  .bc-section-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 8px; }
+  .their-pitch { background: var(--red-light); border-left: 3px solid var(--red); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13px; color: #5a1a1a; line-height: 1.6; font-style: italic; }
+  .our-counter { background: var(--green-light); border-left: 3px solid var(--green); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13px; color: #14532d; line-height: 1.6; }
+  .our-counter strong { color: var(--green); }
+  .objections { display: flex; flex-direction: column; gap: 8px; }
+  .obj-item { border: 1px solid var(--gray-light); border-radius: 8px; overflow: hidden; }
+  .obj-q { background: var(--off); padding: 8px 12px; font-size: 12px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-light); }
+  .obj-a { padding: 8px 12px; font-size: 12px; color: #374151; line-height: 1.55; }
+  .obj-a strong { color: var(--navy); }
+  .tih-tag { display: inline-block; background: var(--gold-pale); border: 1px solid var(--gold); color: #78350f; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; margin-right: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ── COUNTRY INTEL ── */
+  .ci-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-bottom: 28px; }
+  .ci-card { background: var(--white); border-radius: 12px; border: 1px solid var(--gray-light); overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+  .ci-hdr { padding: 14px 20px; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; }
+  .ci-india  .ci-hdr { background: #fffbeb; color: #92400e; border-bottom: 2px solid #fcd34d; }
+  .ci-vietnam .ci-hdr { background: var(--green-light); color: #14532d; border-bottom: 2px solid #86efac; }
+  .ci-china  .ci-hdr { background: #fef2f2; color: #991b1b; border-bottom: 2px solid #fca5a5; }
+  .ci-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .ci-row-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-text); margin-bottom: 5px; }
+  .ci-row-body { font-size: 13px; color: #374151; line-height: 1.6; }
+  .ci-row-body strong { color: var(--navy); }
+  .ci-comp-list { display: flex; flex-direction: column; gap: 6px; }
+  .ci-comp-item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .ci-comp-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .ci-comp-dot.red { background: var(--red); }
+  .ci-comp-dot.amber { background: var(--amber); }
+  .ci-comp-dot.green { background: var(--green); }
+  .tih-advantage { background: var(--gold-pale); border: 1px solid var(--gold); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #78350f; line-height: 1.6; }
+  .tih-advantage strong { color: #78350f; }
+  .gap-box { background: var(--red-light); border: 1px solid #fca5a5; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--red); line-height: 1.6; }
+
+  /* ── MONITOR ── */
+  .activity-grid { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--gray-light); border-radius: 10px; overflow: hidden; margin-bottom: 28px; }
+  .ag-hdr { display: grid; grid-template-columns: 130px repeat(7, 1fr); background: var(--navy); }
+  .ag-hdr-cell { padding: 9px 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gold-light); text-align: center; }
+  .ag-hdr-cell:first-child { text-align: left; }
+  .ag-row { display: grid; grid-template-columns: 130px repeat(7, 1fr); border-bottom: 1px solid var(--gray-light); }
+  .ag-row:last-child { border-bottom: none; }
+  .ag-row:nth-child(even) { background: var(--off); }
+  .ag-label { padding: 10px 12px; font-size: 12px; font-weight: 700; color: var(--navy); display: flex; align-items: center; }
+  .ag-dot { display: flex; align-items: center; justify-content: center; padding: 10px 8px; }
+  .dot { width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+  .dot.active   { background: var(--navy); color: var(--white); }
+  .dot.moderate { background: var(--gold-pale); color: var(--navy); border: 1px solid var(--gold); }
+  .dot.low      { background: var(--gray-light); color: var(--gray-text); }
+  .dot.none     { background: transparent; color: transparent; border: 1px dashed var(--gray-light); }
+
+  /* ── LEGAL TABLE ── */
+  .legal-t { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .legal-t th { background: var(--navy); color: var(--gold-light); padding: 9px 14px; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; }
+  .legal-t td { padding: 11px 14px; border-bottom: 1px solid var(--gray-light); vertical-align: top; }
+  .legal-t tr:last-child td { border-bottom: none; }
+  .legal-t tr:hover td { background: var(--off); }
+  .spill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+  .s-clear    { background: var(--green-light); color: var(--green); }
+  .s-watch    { background: var(--amber-light); color: var(--amber); }
+  .s-resolved { background: var(--gray-light);  color: var(--gray-text); }
+
+  /* ── PRINT ── */
+  /* ── PROJECT SWITCHER BAR ── */
+  .proj-bar { background: var(--white); border-bottom: 1px solid var(--gray-light); padding: 0 32px; display: flex; align-items: center; gap: 0; overflow-x: auto; }
+  .proj-bar-inner { max-width: 1400px; margin: 0 auto; width: 100%; display: flex; align-items: center; gap: 8px; padding: 10px 0; }
+  .proj-bar-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: var(--gray-mid); margin-right: 4px; white-space: nowrap; }
+  .proj-pill { display: flex; align-items: center; gap: 7px; padding: 6px 16px; border-radius: 24px; border: 1.5px solid var(--gray-light); background: var(--white); cursor: pointer; font-size: 12px; font-weight: 600; color: var(--gray-text); transition: all 0.18s; white-space: nowrap; }
+  .proj-pill:hover { border-color: var(--navy); color: var(--navy); background: var(--off); }
+  .proj-pill.active { border-color: var(--navy); background: var(--navy); color: var(--white); font-weight: 700; }
+  .proj-pill .proj-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .proj-pill.active .proj-dot { background: var(--gold-light); }
+  .proj-pill .proj-tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; background: rgba(201,168,76,0.2); color: var(--gold); margin-left: 2px; }
+  .proj-pill.active .proj-tag { background: rgba(230,201,106,0.25); color: var(--gold-light); }
+  .proj-add { display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 24px; border: 1.5px dashed var(--gray-light); background: transparent; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--gray-mid); transition: all 0.18s; white-space: nowrap; }
+  .proj-add:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── PROJECT PANES ── */
+  .proj-pane { display: none; }
+  .proj-pane.active { display: block; }
+
+  /* ── EMPTY STATE (new project placeholder) ── */
+  .empty-state { max-width: 600px; margin: 80px auto; text-align: center; }
+  .empty-icon { font-size: 48px; margin-bottom: 20px; }
+  .empty-state h2 { font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .empty-state p { color: var(--gray-text); font-size: 14px; line-height: 1.7; margin-bottom: 28px; }
+  .empty-steps { text-align: left; background: var(--off); border: 1px solid var(--gray-light); border-radius: 12px; padding: 24px 28px; margin-bottom: 28px; }
+  .empty-steps h3 { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-mid); margin-bottom: 16px; }
+  .empty-step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .empty-step:last-child { margin-bottom: 0; }
+  .step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: var(--white); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-text { font-size: 13px; color: var(--navy); line-height: 1.5; }
+  .step-text strong { display: block; font-weight: 700; }
+
+  @media print { .hdr { position: static; } .tabs { display: none; } .proj-bar { display: none; } .page { display: block !important; } .proj-pane { display: block !important; } }
+  @media (max-width:1100px) { .stat-grid { grid-template-columns: repeat(3,1fr); } .bc-grid { grid-template-columns: 1fr; } .ci-grid { grid-template-columns: 1fr; } .tabs { flex-wrap: wrap; } .dm-row { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="logo">
+      <div class="logo-mark">EB5</div>
+      <div class="logo-text">
+        <div class="brand">EB5 United</div>
+        <div class="sub">Competitor Intelligence</div>
+      </div>
+    </div>
+    <nav class="tabs" id="main-tabs">
+      <button class="tab active" onclick="show('overview',this)">Overview</button>
+      <button class="tab" onclick="show('matchup',this)">Project Match-Up</button>
+      <button class="tab" onclick="show('battlecards',this)">Sales Battlecards</button>
+      <button class="tab" onclick="show('country',this)">Country Intel</button>
+      <button class="tab" onclick="show('monitor',this)">Activity Monitor</button>
+    </nav>
+    <div class="hdr-date" id="hdr-date">Updated April 27, 2026<br><span style="color:var(--gold-light);font-weight:700;">All Projects</span></div>
+  </div>
+</div>
+
+<!-- PROJECT SWITCHER BAR -->
+<div class="proj-bar">
+  <div class="proj-bar-inner">
+    <span class="proj-bar-label">Project:</span>
+    <button class="proj-pill active" onclick="switchProject('tih',this)">
+      <span class="proj-dot"></span>TIH — Uvalde, TX<span class="proj-tag">Infrastructure</span>
+    </button>
+    <button class="proj-pill" onclick="switchProject('cormont',this)">
+      <span class="proj-dot"></span>Cormont — Deer Valley, UT<span class="proj-tag">Luxury Res.</span>
+    </button>
+    <button class="proj-pill" onclick="switchProject('lakefront',this)">
+      <span class="proj-dot"></span>Lakefront — Okeechobee, FL<span class="proj-tag">Masterplan</span>
+    </button>
+    <button class="proj-pill" onclick="switchProject('yc2',this)">
+      <span class="proj-dot"></span>YC Phase II — Big Sky, MT<span class="proj-tag">Resort</span>
+    </button>
+    <button class="proj-pill" onclick="switchProject('yc3',this)">
+      <span class="proj-dot"></span>YC Phase III — Big Sky, MT<span class="proj-tag">Pre-Const.</span>
+    </button>
+    <button class="proj-pill" onclick="switchProject('longcove',this)">
+      <span class="proj-dot"></span>Long Cove — Cedar Creek Lake, TX<span class="proj-tag">Golf</span>
+    </button>
+    <button class="proj-pill" onclick="switchProject('teton',this)">
+      <span class="proj-dot"></span>Teton Outing Club — Driggs, ID<span class="proj-tag">Mountain</span>
+    </button>
+    <button class="proj-add" onclick="switchProject('new',this)">
+      ＋ Add Project
+    </button>
+  </div>
+</div>
+
+<!-- PROJECT PANE: TIH -->
+<div class="proj-pane active" id="proj-tih" data-info="Rural TEA · Uvalde, TX">
+<div class="main">
+
+<!-- ══════════════════════════════════════════
+     TAB 1 — OVERVIEW
+══════════════════════════════════════════ -->
+<div class="page active" data-tab="overview" id="page-overview">
+
+  <div class="exec">
+    <div class="exec-label">Executive Summary — Who Is Actually Competing for TIH Investor Dollars</div>
+    <p>Texas Infrastructure Holdings (TIH) is EB5 United's live rural TEA project — an aggregate limestone mining and processing plant in Uvalde, Texas with <strong>3,414 projected jobs (73% buffer above the 1,970 required)</strong>. The competitive threat is not abstract: four firms have active rural TEA projects currently competing for the same $800K investor subscriptions as TIH. EB5AN's rural resort pipeline and Peachtree's institutional hotel deals are the most direct threats. CMB's projects are mostly HUA and do not directly compete on processing speed. The critical EB5 United advantage — which no competitor can match today — is <strong>800+ I-526E approvals, 510+ I-829 approvals, and a 73% job buffer</strong> that eliminates the investor's greatest risk: petition denial due to insufficient job creation.</p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat gold">
+      <div class="stat-label">TIH Expected Jobs</div>
+      <div class="stat-val">3,414</div>
+      <div class="stat-sub">1,970 required · 1,444 buffer</div>
+    </div>
+    <div class="stat gold">
+      <div class="stat-label">Job Buffer Above Requirement</div>
+      <div class="stat-val">73%</div>
+      <div class="stat-sub">Strongest protection in the market</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">EB5 United I-526E Approvals</div>
+      <div class="stat-val">800+</div>
+      <div class="stat-sub">Some under 5 months · 97%+ rate</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">EB5 United I-829 Approvals</div>
+      <div class="stat-val">510+</div>
+      <div class="stat-sub">Permanent green cards issued</div>
+    </div>
+    <div class="stat red">
+      <div class="stat-label">Direct Rural Competitors to TIH</div>
+      <div class="stat-val">4</div>
+      <div class="stat-sub">EB5AN · Peachtree · CanAm · Civitas</div>
+    </div>
+  </div>
+
+  <div class="sh"><h2>Who Is Competing for TIH's Investor Dollar Right Now</h2><div class="line"></div><div class="badge">Active Rural Projects Only</div></div>
+
+  <div class="deal-matrix">
+    <div class="dm-row header">
+      <div class="dm-cell">Firm / Project</div>
+      <div class="dm-cell">Project Type & Location</div>
+      <div class="dm-cell">TEA Type</div>
+      <div class="dm-cell">Competition to TIH</div>
+      <div class="dm-cell">Key Vulnerability</div>
+    </div>
+    <div class="dm-row tih-row">
+      <div class="dm-cell"><div class="dm-firm">EB5 United</div><div class="dm-project">Texas Infrastructure Holdings</div></div>
+      <div class="dm-cell"><strong>Aggregate limestone plant + rail</strong> · Uvalde, TX · $150M GMP · GC: Turnkey Processing Solutions · Rail → BNSF/Union Pacific</div>
+      <div class="dm-cell"><span class="competition-pill cp-us">Rural TEA ✓</span></div>
+      <div class="dm-cell"><span class="competition-pill cp-us">OUR PROJECT</span></div>
+      <div class="dm-cell">Infrastructure story less glamorous than hotel/resort for some investors — needs strong job buffer narrative</div>
+    </div>
+    <div class="dm-row">
+      <div class="dm-cell"><div class="dm-firm">EB5AN</div><div class="dm-project">Simply Shenandoah</div></div>
+      <div class="dm-cell">Luxury wellness resort · Shenandoah County, VA · 548 acres · 120 guestrooms · 2,000+ projected jobs</div>
+      <div class="dm-cell"><span class="competition-pill cp-direct">Rural TEA</span></div>
+      <div class="dm-cell"><span class="competition-pill cp-direct">🔴 Direct</span></div>
+      <div class="dm-cell">Pre-development resort — no I-526E approvals in this project yet. EB5AN is a newer operator (8 yrs) vs EB5 United (15+ yrs). Job projection unverified.</div>
+    </div>
+    <div class="dm-row">
+      <div class="dm-cell"><div class="dm-firm">EB5AN</div><div class="dm-project">Lakeview Landing</div></div>
+      <div class="dm-cell">289-unit multifamily · Granbury, TX · Rural TEA · Same state as TIH</div>
+      <div class="dm-cell"><span class="competition-pill cp-direct">Rural TEA</span></div>
+      <div class="dm-cell"><span class="competition-pill cp-direct">🔴 Direct</span></div>
+      <div class="dm-cell">Residential multifamily — vulnerable to Texas housing market softness. EB5AN has no I-829 approvals to show.</div>
+    </div>
+    <div class="dm-row">
+      <div class="dm-cell"><div class="dm-firm">Peachtree Group</div><div class="dm-project">Sugar Mountain NC</div></div>
+      <div class="dm-cell">Homewood Suites by Hilton · 116 rooms · Sugar Mountain, NC · $28M · 538 jobs</div>
+      <div class="dm-cell"><span class="competition-pill cp-direct">Rural + HUA</span></div>
+      <div class="dm-cell"><span class="competition-pill cp-direct">🔴 Direct</span></div>
+      <div class="dm-cell"><strong>Zero I-526E approvals.</strong> Launched 2023. No immigration track record whatsoever. Marriott/Hilton brand protects the hotel guest, not the EB-5 investor.</div>
+    </div>
+    <div class="dm-row">
+      <div class="dm-cell"><div class="dm-firm">Peachtree Group</div><div class="dm-project">Gatlinburg TN</div></div>
+      <div class="dm-cell">Hotel · Gatlinburg, TN · Rural TEA · $40M · Under construction</div>
+      <div class="dm-cell"><span class="competition-pill cp-direct">Rural TEA</span></div>
+      <div class="dm-cell"><span class="competition-pill cp-direct">🔴 Direct</span></div>
+      <div class="dm-cell">Same Peachtree vulnerability: zero approval history. Seasonal tourism location — job sustainability tied to visitor volume.</div>
+    </div>
+    <div class="dm-row">
+      <div class="dm-cell"><div class="dm-firm">CanAm Enterprises</div><div class="dm-project">Waterview Residences</div></div>
+      <div class="dm-cell">80-unit luxury condo · Dillon, CO · Rural TEA · $56M · I-956F approved in 2 months</div>
+      <div class="dm-cell"><span class="competition-pill cp-moderate">Rural TEA</span></div>
+      <div class="dm-cell"><span class="competition-pill cp-moderate">⚠ Moderate</span></div>
+      <div class="dm-cell">39-year operator credibility is real. Luxury condo in a ski market — seasonal demand and real estate market risk. CanAm's job numbers undisclosed.</div>
+    </div>
+    <div class="dm-row">
+      <div class="dm-cell"><div class="dm-firm">Civitas Capital</div><div class="dm-project">Silverthorne CO</div></div>
+      <div class="dm-cell">Class A multifamily · Silverthorne, CO · Rural TEA · $38.4M</div>
+      <div class="dm-cell"><span class="competition-pill cp-moderate">Rural TEA</span></div>
+      <div class="dm-cell"><span class="competition-pill cp-moderate">⚠ Moderate</span></div>
+      <div class="dm-cell">Smaller scale (1,700 total investors). Luxury niche — limited volume. 100% USCIS rate on adjudicated petitions is a credibility signal.</div>
+    </div>
+    <div class="dm-row">
+      <div class="dm-cell"><div class="dm-firm">CMB Regional Centers</div><div class="dm-project">Groups 96–102</div></div>
+      <div class="dm-cell">Logistics/distribution (Cincinnati OH) · Student housing (Eugene OR) — primarily HUA, not rural</div>
+      <div class="dm-cell"><span class="competition-pill cp-indirect">HUA (Urban)</span></div>
+      <div class="dm-cell"><span class="competition-pill cp-indirect">Low Direct</span></div>
+      <div class="dm-cell">HUA processing averages 29.4 months vs TIH's rural 9.6 months. Investors choosing CMB accept a 3× slower path. CMB's 3,200 I-829s are from pre-RIA projects.</div>
+    </div>
+  </div>
+
+  <div class="sh"><h2>TIH's Structural Advantages vs. Every Active Competitor</h2><div class="line"></div></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;">
+    <div style="background:var(--white);border:1px solid var(--gray-light);border-radius:10px;padding:18px 20px;">
+      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--gold);margin-bottom:10px;">Job Buffer — The #1 Safety Argument</div>
+      <div style="font-size:13px;color:#374151;line-height:1.65;">TIH has a <strong style="color:var(--navy);">73% job buffer</strong> — 1,444 jobs above the 1,970 required for all EB-5 investors. No competitor publicly discloses a comparable buffer. This is the single most powerful risk-mitigation argument in every investor conversation. If jobs fall short, investors' petitions fail. TIH's buffer means jobs would need to collapse by 42% before any investor is at risk.</div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--gray-light);border-radius:10px;padding:18px 20px;">
+      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--gold);margin-bottom:10px;">Infrastructure vs. Hospitality / Residential</div>
+      <div style="font-size:13px;color:#374151;line-height:1.65;">Every competing rural project is either a hotel, resort, or residential development — all dependent on discretionary consumer spending, tourism, or real estate cycles. TIH is <strong style="color:var(--navy);">hard infrastructure</strong>: aggregate for Texas construction. Demand is tied to Texas population growth (fastest-growing state) and infrastructure spend — not tourism seasons or housing markets.</div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--gray-light);border-radius:10px;padding:18px 20px;">
+      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--gold);margin-bottom:10px;">Operator Track Record: 800+ Approvals vs. 0</div>
+      <div style="font-size:13px;color:#374151;line-height:1.65;">Peachtree has <strong style="color:var(--red);">zero I-526E approvals</strong>. EB5AN's 700+ approvals are across their portfolio, not in any single project comparable to TIH. EB5 United has <strong style="color:var(--navy);">800+ I-526E and 510+ I-829 approvals</strong> — investors have reached permanent residency. When investors ask "has anyone actually gotten their green card?" — EB5 United has 510+ answers. Competitors don't.</div>
+    </div>
+  </div>
+
+</div><!-- /overview -->
+
+
+<!-- ══════════════════════════════════════════
+     TAB 2 — PROJECT MATCH-UP
+══════════════════════════════════════════ -->
+<div class="page" data-tab="matchup" id="page-matchup">
+
+  <div class="sh"><h2>TIH vs. Every Active Competitor Project — Side by Side</h2><div class="line"></div><div class="badge">Use in Investor Conversations</div></div>
+
+  <div style="background:var(--white);border:1px solid var(--gray-light);border-radius:12px;overflow:hidden;margin-bottom:28px;">
+  <div style="overflow-x:auto;">
+  <table class="matchup">
+    <thead>
+      <tr>
+        <th style="width:160px;">Criteria</th>
+        <th class="tih-col">TIH<br><span style="font-weight:400;font-size:10px;">EB5 United · Uvalde TX</span></th>
+        <th>Shenandoah<br><span style="font-weight:400;font-size:10px;">EB5AN · VA</span></th>
+        <th>Lakeview Landing<br><span style="font-weight:400;font-size:10px;">EB5AN · TX</span></th>
+        <th>Sugar Mtn<br><span style="font-weight:400;font-size:10px;">Peachtree · NC</span></th>
+        <th>Gatlinburg<br><span style="font-weight:400;font-size:10px;">Peachtree · TN</span></th>
+        <th>Waterview<br><span style="font-weight:400;font-size:10px;">CanAm · CO</span></th>
+        <th>Silverthorne<br><span style="font-weight:400;font-size:10px;">Civitas · CO</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="row-label">Project Type</td>
+        <td class="tih-col">Aggregate limestone plant + rail (Infrastructure)</td>
+        <td>Luxury wellness resort</td>
+        <td>Multifamily residential (289 units)</td>
+        <td>Hotel — Homewood Suites (116 rooms)</td>
+        <td>Hotel — Rural TEA</td>
+        <td>Luxury condo (80 units)</td>
+        <td>Class A multifamily</td>
+      </tr>
+      <tr>
+        <td class="row-label">TEA Type</td>
+        <td class="tih-col win">Rural ✓ Priority processing</td>
+        <td class="win">Rural ✓</td>
+        <td class="win">Rural ✓</td>
+        <td class="win">Rural + HUA ✓</td>
+        <td class="win">Rural ✓</td>
+        <td class="win">Rural ✓</td>
+        <td class="win">Rural ✓</td>
+      </tr>
+      <tr>
+        <td class="row-label">Investment Minimum</td>
+        <td class="tih-col">$800,000</td>
+        <td>$800,000</td>
+        <td>$800,000</td>
+        <td>$800,000</td>
+        <td>$800,000</td>
+        <td>$800,000</td>
+        <td>$800,000</td>
+      </tr>
+      <tr>
+        <td class="row-label">EB-5 Capital Raise</td>
+        <td class="tih-col">Undisclosed</td>
+        <td>Undisclosed</td>
+        <td>Undisclosed</td>
+        <td>$28M</td>
+        <td>$40M</td>
+        <td>$56M</td>
+        <td>$38.4M</td>
+      </tr>
+      <tr>
+        <td class="row-label">Expected Jobs</td>
+        <td class="tih-col win"><strong>3,414</strong> projected</td>
+        <td>2,000+ projected</td>
+        <td>Not disclosed</td>
+        <td>538</td>
+        <td>Not disclosed</td>
+        <td>Not disclosed</td>
+        <td>Not disclosed</td>
+      </tr>
+      <tr>
+        <td class="row-label">Job Buffer</td>
+        <td class="tih-col win"><strong>73% above req.</strong><br>1,444 extra jobs</td>
+        <td class="na">Unverified</td>
+        <td class="na">Unknown</td>
+        <td class="tie">~12% est.</td>
+        <td class="na">Unknown</td>
+        <td class="na">Unknown</td>
+        <td class="na">Unknown</td>
+      </tr>
+      <tr>
+        <td class="row-label">I-956F Status</td>
+        <td class="tih-col win">Approved ✓</td>
+        <td class="win">Approved ✓</td>
+        <td class="win">Approved ✓</td>
+        <td class="win">Approved ✓ (Apr 2026)</td>
+        <td class="win">Approved ✓</td>
+        <td class="win">Approved ✓ (2 months)</td>
+        <td class="win">Approved ✓ (Apr 7, 2026)</td>
+      </tr>
+      <tr>
+        <td class="row-label">Construction Status</td>
+        <td class="tih-col win">Active · Vertical starts Apr 2026 · Rail loop Jun 2026</td>
+        <td class="lose">Pre-development</td>
+        <td class="tie">Under construction</td>
+        <td class="tie">Starts Q3 2026</td>
+        <td class="tie">Under construction</td>
+        <td class="tie">Under construction</td>
+        <td class="tie">Planning phase</td>
+      </tr>
+      <tr>
+        <td class="row-label">Full Operations / Delivery</td>
+        <td class="tih-col">Q3 2027 (Phase I)</td>
+        <td class="na">Unknown</td>
+        <td class="na">Unknown</td>
+        <td>Q2 2027</td>
+        <td>Q2 2027</td>
+        <td>2026–2027</td>
+        <td>2026–2027</td>
+      </tr>
+      <tr>
+        <td class="row-label">Operator I-526E Approvals</td>
+        <td class="tih-col win"><strong>800+</strong> (portfolio)</td>
+        <td class="tie">700+ rural (portfolio)</td>
+        <td class="tie">700+ rural (portfolio)</td>
+        <td class="lose"><strong>0</strong> — none ever</td>
+        <td class="lose"><strong>0</strong> — none ever</td>
+        <td class="win">5,797 total (pre-RIA)</td>
+        <td class="tie">1,700+ investors total</td>
+      </tr>
+      <tr>
+        <td class="row-label">Operator I-829 Approvals</td>
+        <td class="tih-col win"><strong>510+</strong></td>
+        <td class="lose">0 — none yet</td>
+        <td class="lose">0 — none yet</td>
+        <td class="lose"><strong>0</strong> — none ever</td>
+        <td class="lose"><strong>0</strong> — none ever</td>
+        <td class="win">3,907 investors repaid</td>
+        <td class="tie">$480M+ repaid</td>
+      </tr>
+      <tr>
+        <td class="row-label">Operator Est.</td>
+        <td class="tih-col">15+ years</td>
+        <td>~8 years</td>
+        <td>~8 years</td>
+        <td class="lose">2023 (3 years)</td>
+        <td class="lose">2023 (3 years)</td>
+        <td class="win">39 years (1987)</td>
+        <td>17 years (2009)</td>
+      </tr>
+      <tr>
+        <td class="row-label">Avg I-526E Processing (Operator)</td>
+        <td class="tih-col win"><strong>9.6 months</strong> avg · some under 5 months</td>
+        <td class="tie">~9.6 months (rural avg)</td>
+        <td class="tie">~9.6 months (rural avg)</td>
+        <td class="na">No data — 0 approvals</td>
+        <td class="na">No data — 0 approvals</td>
+        <td class="tie">~9.6 months for rural</td>
+        <td class="tie">~9.6 months for rural</td>
+      </tr>
+      <tr>
+        <td class="row-label">Demand Resilience</td>
+        <td class="tih-col win">Hard infrastructure — Texas construction demand, not consumer-dependent</td>
+        <td class="lose">Luxury hospitality — discretionary / tourism</td>
+        <td class="tie">Residential — TX housing market</td>
+        <td class="lose">Seasonal hotel — tourism driven</td>
+        <td class="lose">Seasonal hotel — tourism driven</td>
+        <td class="lose">Luxury condo — real estate market</td>
+        <td class="lose">Residential — ski market</td>
+      </tr>
+      <tr>
+        <td class="row-label">EB5 United Talking Point</td>
+        <td class="tih-col">Our project</td>
+        <td>No I-829 track record + pre-dev resort = unproven job numbers</td>
+        <td>Same state (TX), but residential vs hard infrastructure</td>
+        <td>Zero immigration history = investors are the test case</td>
+        <td>Zero immigration history = investors are the test case</td>
+        <td>CanAm credibility real, but luxury condo demand tied to ski RE market</td>
+        <td>Small scale, niche market, limited investor slots</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  </div>
+
+  <div style="background:var(--gold-pale);border:1px solid var(--gold);border-radius:10px;padding:16px 20px;font-size:13px;color:#78350f;line-height:1.7;">
+    <strong>How to use this table in investor conversations:</strong> When an investor says they're comparing TIH to another project, pull this table. The three columns that win every time are: (1) Job Buffer — 73% vs everyone else's unknown, (2) I-829 Approvals — 510+ vs 0 for Peachtree, vs unproven for EB5AN, and (3) Asset Class — hard infrastructure vs tourism/residential which are consumer-cycle dependent.
+  </div>
+
+</div><!-- /matchup -->
+
+
+<!-- ══════════════════════════════════════════
+     TAB 3 — SALES BATTLECARDS
+══════════════════════════════════════════ -->
+<div class="page" data-tab="battlecards" id="page-battlecards">
+
+  <div class="sh"><h2>Sales Battlecards — One per Top Competitor</h2><div class="line"></div><div class="badge">For Sales Team Use</div></div>
+  <p style="font-size:13px;color:var(--gray-text);margin-bottom:24px;">Each card shows exactly what they're pitching, how to counter it, and the winning answer to every common investor objection. Tailored to the active project — update when a new project goes live.</p>
+
+  <div class="bc-grid">
+
+    <!-- EB5AN -->
+    <div class="bc">
+      <div class="bc-header">
+        <div>
+          <div class="bc-name">EB5AN</div>
+          <div class="bc-project">Simply Shenandoah (VA) · Lakeview Landing (TX)</div>
+        </div>
+        <span class="bc-threat th-high">🔴 Highest Threat</span>
+      </div>
+      <div class="bc-body">
+        <div>
+          <div class="bc-section-title">What They're Pitching to Investors</div>
+          <div class="their-pitch">"#1 rural TEA operator in the country. 25 USCIS-approved projects — more than anyone in the industry. 700+ rural I-526E approvals. Offices in India, Vietnam, China, Brazil, UAE, Mexico, South Africa. Simply Shenandoah is a 548-acre luxury wellness resort near Washington DC with 2,000+ projected jobs and rural priority processing."</div>
+        </div>
+        <div>
+          <div class="bc-section-title">TIH Counter-Narrative</div>
+          <div class="our-counter">
+            <strong>On "25 approved projects":</strong> Having 25 I-956F approvals doesn't mean 25 successful investor outcomes — it means 25 project registrations. What matters is what happens to the investor AFTER they commit. EB5 United has 510+ I-829 approvals — those are permanent green cards in investors' hands. EB5AN has zero I-829 approvals in their history.<br><br>
+            <strong>On Simply Shenandoah's "2,000+ jobs":</strong> That's a projection for a pre-development luxury resort that hasn't broken ground. TIH has 3,414 projected jobs with an independently verified 73% buffer. If TIH's job creation falls 42%, investors are still safe. What's Shenandoah's buffer? Unknown.<br><br>
+            <strong>On "rural #1":</strong> EB5 United has been processing rural I-526E petitions since the RIA passed with 800+ approvals and a 9.6-month average. EB5AN is a strong marketer — but marketing is not the same as a track record of getting investors their green cards.
+          </div>
+        </div>
+        <div>
+          <div class="bc-section-title">Investor Objections & Winning Answers</div>
+          <div class="objections">
+            <div class="obj-item">
+              <div class="obj-q">"EB5AN has more approved projects than EB5 United."</div>
+              <div class="obj-a"><span class="tih-tag">TIH Answer</span> "They have 25 I-956F registrations — project approvals, not investor outcomes. EB5 United has 510+ investors who have already received their permanent green cards. That's the track record you're betting your $800K on."</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q">"Shenandoah is a luxury resort near DC — feels like a safer asset."</div>
+              <div class="obj-a"><span class="tih-tag">TIH Answer</span> "Luxury resorts depend on discretionary travel. TIH produces aggregate for Texas construction — one of the most supply-constrained materials in the fastest-growing state in the US. Industrial infrastructure doesn't cancel reservations in a downturn."</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q">"EB5AN has offices in my home country."</div>
+              <div class="obj-a"><span class="tih-tag">TIH Answer</span> "Local offices help with initial marketing. What matters after you invest is whether your I-526E gets approved and your green card comes through. EB5 United has 800+ I-526E and 510+ I-829 approvals — more than EB5AN has ever produced. The result is what matters, not the office."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PEACHTREE -->
+    <div class="bc">
+      <div class="bc-header">
+        <div>
+          <div class="bc-name">Peachtree Group</div>
+          <div class="bc-project">Sugar Mountain NC (Hilton) · Gatlinburg TN</div>
+        </div>
+        <span class="bc-threat th-high">🔴 High Threat</span>
+      </div>
+      <div class="bc-body">
+        <div>
+          <div class="bc-section-title">What They're Pitching to Investors</div>
+          <div class="their-pitch">"Institutional hospitality developer with Marriott and Hilton brand partnerships. $177M+ raised across 6 projects since 2023. 4 USCIS-approved regional centers covering all 50 states. Rural TEA — rural processing speed. Hard asset investment in branded hotels that generate real cash flow."</div>
+        </div>
+        <div>
+          <div class="bc-section-title">TIH Counter-Narrative</div>
+          <div class="our-counter">
+            <strong>On "Marriott/Hilton brand":</strong> The brand is on the hotel, not on your petition. The Marriott name does not appear on your I-526E, your I-829, or your green card. EB-5 safety comes from job creation, operator immigration track record, and petition approval rates — none of which Peachtree has any history on. They launched in 2023.<br><br>
+            <strong>On "institutional quality":</strong> $177M raised across 6 projects with zero I-526E approvals means every investor in every Peachtree project is the test case for a first-time EB-5 operator. EB5 United's investors are not test cases — we have 800+ approvals and 510+ I-829s to prove the process works.<br><br>
+            <strong>On Sugar Mountain's "538 jobs":</strong> TIH has 3,414 projected jobs. Sugar Mountain has 538. TIH's single project creates 6× more jobs than Peachtree's flagship deal — meaning TIH investors have 6× more job-creation safety.
+          </div>
+        </div>
+        <div>
+          <div class="bc-section-title">Investor Objections & Winning Answers</div>
+          <div class="objections">
+            <div class="obj-item">
+              <div class="obj-q">"Hilton/Marriott is a brand I recognize and trust."</div>
+              <div class="obj-a"><span class="tih-tag">TIH Answer</span> "Marriott manages the hotel operations — they have nothing to do with your EB-5 petition, USCIS processing, or green card outcome. The only brand that matters for your immigration success is the EB-5 operator. EB5 United has 510+ permanent green cards issued. Peachtree has zero."</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q">"Peachtree is backed by institutional money."</div>
+              <div class="obj-a"><span class="tih-tag">TIH Answer</span> "Institutional backing helps with construction financing — it doesn't help your I-526E get approved faster or increase your job creation buffer. TIH's $150M GMP from Turnkey Processing Solutions is an institutional guarantee on construction cost. And TIH's 73% job buffer protects your petition regardless of how construction goes."</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q">"Hotels are easier to understand than a quarry."</div>
+              <div class="obj-a"><span class="tih-tag">TIH Answer</span> "Familiarity is not safety. Hotels depend on tourism — TIH produces aggregate for Texas construction. Texas added 563,000 residents last year. That construction demand doesn't stop. And TIH doesn't need a good ski season or vacation demand to create jobs."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANAM -->
+    <div class="bc">
+      <div class="bc-header">
+        <div>
+          <div class="bc-name">CanAm Enterprises</div>
+          <div class="bc-project">Waterview Residences — Dillon, CO</div>
+        </div>
+        <span class="bc-threat th-med">⚠ Medium Threat</span>
+      </div>
+      <div class="bc-body">
+        <div>
+          <div class="bc-section-title">What They're Pitching to Investors</div>
+          <div class="their-pitch">"39 years in EB-5. $4 billion raised. $2.5 billion repaid to 3,907 investors. 5,797 I-526 approvals. Independently attested by PKF every year. Waterview Residences in Dillon, Colorado — luxury condominiums in Colorado ski country, rural TEA, I-956F approved in just 2 months. The most trusted name in EB-5."</div>
+        </div>
+        <div>
+          <div class="bc-section-title">TIH Counter-Narrative</div>
+          <div class="our-counter">
+            <strong>On "39 years and $4B raised":</strong> CanAm's track record is real and impressive — but it was built on pre-RIA projects. The post-RIA environment has different rules, different project structures, and different processing dynamics. EB5 United has 800+ approvals in the post-RIA era, under the exact rules that govern TIH today.<br><br>
+            <strong>On Waterview Residences:</strong> Luxury condominiums in a ski resort town depend on Colorado real estate values and seasonal demand. TIH is industrial infrastructure for Texas — a market with year-round construction demand tied to population and commercial growth, not to ski season or second-home buyers.<br><br>
+            <strong>On PKF attestation:</strong> This is a strong trust signal — one EB5 United should match. Note it as a credential gap, not a reason to lose the investor. Counter with TIH's job buffer (73%) and EB5 United's 97%+ approval rate.
+          </div>
+        </div>
+        <div>
+          <div class="bc-section-title">Investor Objections & Winning Answers</div>
+          <div class="objections">
+            <div class="obj-item">
+              <div class="obj-q">"CanAm has been doing this for 39 years. EB5 United is younger."</div>
+              <div class="obj-a"><span class="tih-tag">TIH Answer</span> "CanAm's 39-year track record was built under different program rules. What matters is post-RIA performance — the current rules that govern your investment. EB5 United has 800+ I-526E approvals and 510+ I-829 approvals under these exact rules. CanAm's recent projects are new — their post-RIA track record is still being built too."</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q">"Colorado ski country feels like a more desirable location than Texas."</div>
+              <div class="obj-a"><span class="tih-tag">TIH Answer</span> "For a vacation, yes. For your EB-5 investment, what matters is job creation reliability. Colorado ski real estate is seasonal and tied to luxury discretionary demand. Texas construction aggregate is non-discretionary — every building, road, and bridge in Texas needs it. TIH's jobs don't depend on snow conditions."</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q">"CanAm has independent PKF attestation — how does EB5 United compare?"</div>
+              <div class="obj-a"><span class="tih-tag">TIH Answer</span> "PKF attestation verifies their track record data — it's a credibility tool, and a good one. EB5 United uses NES Financial / JTC for fund administration, and our track record of 800+ I-526E and 510+ I-829 approvals speaks for itself. We're actively pursuing third-party attestation as well."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CMB -->
+    <div class="bc">
+      <div class="bc-header">
+        <div>
+          <div class="bc-name">CMB Regional Centers</div>
+          <div class="bc-project">Groups 96–102 (HUA projects — not direct TIH competition)</div>
+        </div>
+        <span class="bc-threat th-med">⚠ Credibility Threat</span>
+      </div>
+      <div class="bc-body">
+        <div>
+          <div class="bc-section-title">What They're Pitching to Investors</div>
+          <div class="their-pitch">"3,200 I-829 approvals — the most of any regional center operator in the EB-5 industry. $3.8B+ raised. 29 years. 100% project approval rate on all adjudicated partnerships. 215,000+ American jobs created. Independent quarterly audits by Forvis LLP."</div>
+        </div>
+        <div>
+          <div class="bc-section-title">TIH Counter-Narrative</div>
+          <div class="our-counter">
+            <strong>On "3,200 I-829 approvals":</strong> CMB's I-829 track record is genuinely impressive — but it was built on pre-RIA projects (hotel, logistics, retail). Their current projects are HUA (High Unemployment Area) — which means 29.4 months average I-526E processing vs TIH's rural 9.6 months. An investor who goes with CMB today accepts a 3× slower path to their green card.<br><br>
+            <strong>On "100% project approval rate":</strong> EB5 United also has a 97%+ approval rate. The framing difference: CMB measures project approvals, EB5 United measures individual petition approval rates — which is what actually matters to the investor.<br><br>
+            <strong>Direct competition level is LOW:</strong> CMB's current active projects (logistics, student housing, retail — all HUA) don't compete with TIH for rural-seeking investors. If an investor is choosing CMB, they've already decided they're OK with 29-month processing — a different buyer profile than TIH's rural investor.
+          </div>
+        </div>
+        <div>
+          <div class="bc-section-title">Investor Objections & Winning Answers</div>
+          <div class="objections">
+            <div class="obj-item">
+              <div class="obj-q">"CMB has 3,200 I-829 approvals — that's more than EB5 United."</div>
+              <div class="obj-a"><span class="tih-tag">TIH Answer</span> "CMB has been operating since 1997 — 29 years. EB5 United has 510+ I-829 approvals in 15 years. More importantly: CMB's current projects are HUA — your I-526E would average 29.4 months. TIH is rural — our average is 9.6 months. Do you want to wait 3× as long for the same green card?"</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q">"CMB does quarterly audits by Forvis — that feels more transparent."</div>
+              <div class="obj-a"><span class="tih-tag">TIH Answer</span> "Independent audits are a strong practice — and one we're actively implementing. TIH has something CMB's current projects don't: a 73% job buffer publicly disclosed and independently verified by our project economist. That job buffer is what protects your petition — more than any audit."</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q">"CMB has a logistics project — that seems similar to TIH's infrastructure."</div>
+              <div class="obj-a"><span class="tih-tag">TIH Answer</span> "CMB's Hillwood Park 275 project is HUA-designated — not rural. That means 29+ months for I-526E processing vs TIH's 9.6-month rural average. And CMB's logistics project doesn't have a published job buffer. TIH's 73% buffer is documented — theirs isn't."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /battlecards -->
+
+
+<!-- ══════════════════════════════════════════
+     TAB 4 — COUNTRY INTELLIGENCE
+══════════════════════════════════════════ -->
+<div class="page" data-tab="country" id="page-country">
+
+  <div class="sh"><h2>Country-by-Country: Who Wins TIH Investors and Why</h2><div class="line"></div><div class="badge">India · Vietnam · China · US-Based</div></div>
+  <p style="font-size:13px;color:var(--gray-text);margin-bottom:24px;">Each country requires a different TIH narrative. The same project — different story, different objections, different competitors to worry about.</p>
+
+  <div class="ci-grid">
+
+    <!-- INDIA -->
+    <div class="ci-card ci-india">
+      <div class="ci-hdr">🇮🇳 India <span style="font-size:11px;font-weight:600;">Fastest-growing · Retrogression risk</span></div>
+      <div class="ci-body">
+        <div>
+          <div class="ci-row-title">Market Situation</div>
+          <div class="ci-row-body">India petitions surged from 1,200 in FY2023 to 1,200+ in just the first four months of FY2025 alone — driven by H-1B fee hikes, 540-day H-4 EAD rollbacks, and elongated employment green card timelines. The May 2026 Visa Bulletin carries an explicit <strong>retrogression warning</strong> for India's unreserved EB-5 category. Mid-career tech professionals converting stock options are the primary investor profile.</div>
+        </div>
+        <div>
+          <div class="ci-row-title">TIH's India Advantage</div>
+          <div class="tih-advantage">
+            <strong>Rural TEA = zero retrogression risk.</strong> India's unreserved EB-5 faces imminent retrogression. TIH is Rural TEA — the rural set-aside category remains Current for India with no backlog. An Indian investor in TIH avoids retrogression entirely. This is the most important message for every India conversation in 2026.<br><br>
+            <strong>73% job buffer = safety for nervous investors.</strong> Indian investors who are converting H-1B / professional savings are risk-averse. TIH's 1,444-job buffer above requirement is the strongest risk-mitigation argument available to any EB-5 operator.<br><br>
+            <strong>Industrial story resonates with tech/engineering professionals.</strong> Indian H-1B investors understand infrastructure scale. A $150M aggregate plant with a GMP contract and BNSF/Union Pacific rail connection is a credible industrial narrative.
+          </div>
+        </div>
+        <div>
+          <div class="ci-row-title">Who Else Is Competing for Indian Investors</div>
+          <div class="ci-comp-list">
+            <div class="ci-comp-item"><div class="ci-comp-dot red"></div><strong>EB5AN</strong> — India office · Highest marketing volume · Pitching rural resorts as India-safe investments</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot red"></div><strong>CanAm</strong> — India office · 39-year brand credibility · Slower rural pivot but trusted name</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot amber"></div><strong>CMB</strong> — Some India presence · HUA projects only · 29-month processing is a liability</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot amber"></div><strong>Peachtree</strong> — No India office · Institutional brand might attract some advisors</div>
+          </div>
+        </div>
+        <div>
+          <div class="ci-row-title">EB5 United's Gap to Close</div>
+          <div class="gap-box">No India office or dedicated India agent network. EB5AN and CanAm both have boots on the ground in India. EB5 United is winning on product (TIH + job buffer + rural TEA) but losing on distribution. Recruiting 2–3 India-based immigration attorney referral partners is the single highest-ROI action for the India market.</div>
+        </div>
+        <div>
+          <div class="ci-row-title">TIH India Pitch — One Sentence</div>
+          <div class="ci-row-body" style="font-weight:700;color:var(--navy);">"TIH is Rural TEA — the only EB-5 category with zero retrogression risk for Indian investors — with a 73% job buffer and 9.6-month average processing time, backed by an operator with 510+ permanent green cards issued."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIETNAM -->
+    <div class="ci-card ci-vietnam">
+      <div class="ci-hdr">🇻🇳 Vietnam <span style="font-size:11px;font-weight:600;">High-growth · No dominant brand yet</span></div>
+      <div class="ci-body">
+        <div>
+          <div class="ci-row-title">Market Situation</div>
+          <div class="ci-row-body">Vietnamese investors face <strong>zero retrogression risk</strong> in any EB-5 category — rural or urban. Total green card timeline: 2–3 years vs 6–10 years for Chinese/Indian investors. Growing demand driven by children's education access, asset diversification, and global mobility. Investors prefer transparent, legally compliant operators with verifiable track records. <strong>No dominant brand has captured this market yet.</strong></div>
+        </div>
+        <div>
+          <div class="ci-row-title">TIH's Vietnam Advantage</div>
+          <div class="tih-advantage">
+            <strong>Industrial project story resonates with Vietnamese business investors.</strong> Vietnam's business community is heavily manufacturing and industrial. A $150M aggregate plant with a GMP contract, rail infrastructure, and guaranteed offtake demand is familiar and credible to Vietnamese entrepreneurs — unlike a ski resort or luxury condo in Colorado.<br><br>
+            <strong>Texas growth story is compelling.</strong> Vietnamese investors understand export markets and construction booms. Texas's population growth (fastest-growing US state) and infrastructure spending are concrete demand drivers Vietnamese business owners can relate to.<br><br>
+            <strong>2–3 year timeline is a major selling point.</strong> Vietnamese investors can get to conditional residency faster than any other major source country. TIH's 9.6-month rural processing accelerates this further.
+          </div>
+        </div>
+        <div>
+          <div class="ci-row-title">Who Else Is Competing for Vietnamese Investors</div>
+          <div class="ci-comp-list">
+            <div class="ci-comp-item"><div class="ci-comp-dot red"></div><strong>EB5AN</strong> — Vietnam office · First-mover advantage · Aggressive marketing in Ho Chi Minh City</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot red"></div><strong>CanAm</strong> — Vietnam office (HCMC) · Trusted 39-year brand · But slower to pivot to rural post-RIA</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot amber"></div><strong>CMB</strong> — Limited Vietnam presence · HUA projects only — no rural advantage</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot green"></div><strong>Peachtree / Civitas</strong> — No Vietnam presence · Not a competitive factor yet</div>
+          </div>
+        </div>
+        <div>
+          <div class="ci-row-title">EB5 United's Gap to Close</div>
+          <div class="gap-box">No Vietnam office or agent network. EB5AN and CanAm have first-mover advantage with physical presence in Ho Chi Minh City. EB5 United must enter through immigration attorney partnerships and Vietnamese-American community networks. Vietnamese-language content for TIH is non-existent — a critical gap given the market size and timeline advantage.</div>
+        </div>
+        <div>
+          <div class="ci-row-title">TIH Vietnam Pitch — One Sentence</div>
+          <div class="ci-row-body" style="font-weight:700;color:var(--navy);">"TIH is an industrial infrastructure investment in the fastest-growing US state — with no retrogression risk, a 2–3 year green card timeline, and an operator that has already delivered 510+ permanent green cards."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHINA -->
+    <div class="ci-card ci-china">
+      <div class="ci-hdr">🇨🇳 China <span style="font-size:11px;font-weight:600;">69% of filings · Rural is the only path</span></div>
+      <div class="ci-body">
+        <div>
+          <div class="ci-row-title">Market Situation</div>
+          <div class="ci-row-body">China represents 69% of all EB-5 filings historically. Unreserved EB-5 Final Action Date: <strong>September 22, 2016</strong> — a 10-year backlog. Rural set-aside remains <strong>Current</strong> with no queue. Chinese investors who choose rural TEA projects like TIH bypass the decade-long wait entirely. Priority dates for Chart B advanced 151 days in May 2026 — the largest single-month move in over a year.</div>
+        </div>
+        <div>
+          <div class="ci-row-title">TIH's China Advantage</div>
+          <div class="tih-advantage">
+            <strong>Rural = bypass the 10-year backlog.</strong> For a Chinese investor, TIH's rural TEA designation is the difference between getting a green card in ~2 years vs waiting 10+ years in the unreserved queue. This is the most powerful argument: TIH literally moves the investor 8+ years ahead of where they'd be in a non-rural project.<br><br>
+            <strong>Texas is a familiar market for Chinese entrepreneurs.</strong> Texas has significant Chinese business community presence — Dallas, Houston, Austin. Chinese investors understand manufacturing, logistics, and infrastructure at scale. TIH's aggregate plant and BNSF/Union Pacific rail connection are tangible, credible assets.<br><br>
+            <strong>73% job buffer = protection against program risk.</strong> Chinese investors are accustomed to regulatory uncertainty. TIH's job buffer ensures their petition survives even if the project underperforms.
+          </div>
+        </div>
+        <div>
+          <div class="ci-row-title">Who Else Is Competing for Chinese Investors</div>
+          <div class="ci-comp-list">
+            <div class="ci-comp-item"><div class="ci-comp-dot red"></div><strong>EB5AN</strong> — China office · Strong SEO and WeChat marketing · All rural projects have same set-aside advantage</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot red"></div><strong>CMB</strong> — Strong China presence · Historical trust from pre-RIA era · But HUA projects lose the set-aside speed advantage</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot red"></div><strong>CanAm</strong> — Offices in Shanghai, Beijing, HCMC, HK, Singapore · Strongest global network for Chinese diaspora</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot amber"></div><strong>Golden Gate Global</strong> — Strong Bay Area / overseas Chinese community focus · 15 years but limited national reach</div>
+          </div>
+        </div>
+        <div>
+          <div class="ci-row-title">EB5 United's Gap to Close</div>
+          <div class="gap-box">No China office, no WeChat presence, no Chinese-language TIH materials. EB5AN and CanAm have deep China distribution networks built over years. EB5 United's China entry must be through partnership with established China-based EB-5 agents and US immigration attorneys with Chinese clientele. WeChat-compatible TIH project materials are the immediate priority.</div>
+        </div>
+        <div>
+          <div class="ci-row-title">TIH China Pitch — One Sentence</div>
+          <div class="ci-row-body" style="font-weight:700;color:var(--navy);">"TIH is Rural TEA — giving Chinese investors access to the Current set-aside category and bypassing the 10-year unreserved backlog — with a 73% job buffer and an operator with 510+ permanent green cards already issued."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USA CARD -->
+    <div class="ci-card" style="border-top:4px solid #3b82f6;">
+      <div class="ci-hdr" style="background:linear-gradient(135deg,#1e3a5f,#3b82f6);">🇺🇸 US-Based Foreign Nationals <span style="font-size:11px;font-weight:600;">H-1B · L-1 · F-1 OPT · Adjustment of Status</span></div>
+      <div class="ci-body">
+        <div class="ci-row">
+          <div class="ci-row-title">Market Situation</div>
+          <div class="ci-row-body">An estimated 1.2M+ foreign nationals are trapped in the employment-based green card backlog (primarily Indian and Chinese EB-2/EB-3 filers waiting 50–100+ years). EB-5 via Adjustment of Status (AOS) is the fastest legal path to a green card for this population — <strong>no consular interview, no travel required, work authorization (EAD) and advance parole issued while I-526E is pending.</strong> Tech hubs — Bay Area, Seattle, NYC, Austin, Boston, Chicago — are the primary recruiting ground. The RIA grandfathering deadline of <strong>September 30, 2026</strong> is creating urgency: investors who file by this date lock in pre-RIA rules.</div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-row-title">TIH's US-Based Investor Advantage</div>
+          <div class="ci-advantage-box">
+            <strong>Rural TEA = AOS filing available immediately.</strong> For Indian H-1B holders, rural set-aside is Current with no backlog — they can concurrently file I-526E + I-485 (AOS) as soon as EB5 United files I-956F project approval. This means EAD and advance parole within months, ending H-1B sponsorship dependency immediately.<br><br>
+            <strong>No travel disruption.</strong> AOS filers do not need to leave the US for consular processing. This is a decisive advantage for H-1B holders who cannot risk abandoning status with international travel. TIH's rural TEA designation makes AOS concurrent filing possible from day one.<br><br>
+            <strong>September 30, 2026 deadline creates real urgency.</strong> RIA grandfathering ends September 30, 2026. US-based investors who file before this deadline lock in pre-RIA protections. TIH's job buffer and I-956F project structure means EB5 United can accept subscriptions now — no artificial delays.<br><br>
+            <strong>73% job buffer eliminates the I-526E denial risk.</strong> For an H-1B holder who has just filed AOS, an I-526E denial is catastrophic — it collapses the entire AOS filing. TIH's 1,444-job buffer above requirement is the strongest denial-risk mitigation in the market.
+          </div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-row-title">Who Else Is Competing for US-Based Investors</div>
+          <div class="ci-comp-grid">
+            <div class="ci-comp-item"><div class="ci-comp-dot red"></div><strong>EB5AN</strong> — Largest US-based H-1B marketing operation · Active in Bay Area/Seattle Indian tech communities · Rural resorts pitched as AOS-eligible</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot red"></div><strong>EB5 Capital</strong> — Washington DC-based · Strong relationships with DC-area immigration attorneys who serve H-1B clients · ~40 projects of experience cited</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot amber"></div><strong>Civitas</strong> — Silverthorne CO rural project targets US-based investors · Institutional brand appeals to finance-sector H-1B holders in NYC</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot amber"></div><strong>CanAm</strong> — 39-year brand trusted by US immigration attorneys · Slower pivot to rural limits AOS concurrent filing pitch</div>
+            <div class="ci-comp-item"><div class="ci-comp-dot green"></div><strong>CMB</strong> — HUA projects only · Cannot pitch concurrent AOS for Indians · Limited US-based investor appeal post-RIA</div>
+          </div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-row-title">EB5 United's Gap to Close</div>
+          <div class="gap-box">EB5 United has no dedicated H-1B/AOS marketing channel. The immigration attorney referral network in tech hubs (Bay Area, Seattle, Austin) is the highest-ROI distribution channel for US-based investors — and it is currently untapped. EB5AN and EB5 Capital have attorney relationships built over years. EB5 United must recruit 5–10 immigration attorneys in Bay Area and Seattle as priority referral partners. A one-page "TIH AOS Brief" — explaining concurrent filing eligibility, EAD/AP timeline, and job buffer protection — is the key collateral needed for attorney outreach.</div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-row-title">TIH US-Based Investor Pitch — One Sentence</div>
+          <div class="ci-row-body" style="font-weight:700;color:var(--navy);">"TIH is Rural TEA — which means Indian H-1B holders can file AOS concurrently today, get EAD and advance parole within months, and end their employer dependency — backed by a 73% job buffer that eliminates I-526E denial risk."</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /country -->
+
+
+<!-- ══════════════════════════════════════════
+     TAB 5 — ACTIVITY MONITOR
+══════════════════════════════════════════ -->
+<div class="page" data-tab="monitor" id="page-monitor">
+
+  <div class="sh"><h2>Competitor Activity Matrix — Week of April 27, 2026</h2><div class="line"></div></div>
+
+  <div class="activity-grid">
+    <div class="ag-hdr">
+      <div class="ag-hdr-cell">Firm</div>
+      <div class="ag-hdr-cell">New Deal</div>
+      <div class="ag-hdr-cell">Content / SEO</div>
+      <div class="ag-hdr-cell">Webinar / Events</div>
+      <div class="ag-hdr-cell">I-526E News</div>
+      <div class="ag-hdr-cell">I-829 / Repay</div>
+      <div class="ag-hdr-cell">TIH Threat ↑</div>
+      <div class="ag-hdr-cell">Legal Risk</div>
+    </div>
+    <div class="ag-row">
+      <div class="ag-label" style="color:var(--red);font-weight:800;">EB5AN</div>
+      <div class="ag-dot"><div class="dot moderate" title="Shenandoah update">◑</div></div>
+      <div class="ag-dot"><div class="dot active" title="Highest volume in industry">✓</div></div>
+      <div class="ag-dot"><div class="dot moderate" title="Grandfathering webinars">◑</div></div>
+      <div class="ag-dot"><div class="dot active" title="700+ rural approval claim">✓</div></div>
+      <div class="ag-dot"><div class="dot none">–</div></div>
+      <div class="ag-dot"><div class="dot active" style="background:var(--red);" title="Direct rural competitor">↑</div></div>
+      <div class="ag-dot"><div class="dot none">–</div></div>
+    </div>
+    <div class="ag-row">
+      <div class="ag-label" style="color:var(--red);font-weight:800;">Peachtree</div>
+      <div class="ag-dot"><div class="dot active" title="Sugar Mountain I-956F Apr 2026">✓</div></div>
+      <div class="ag-dot"><div class="dot low">○</div></div>
+      <div class="ag-dot"><div class="dot none">–</div></div>
+      <div class="ag-dot"><div class="dot none" title="Zero approvals ever">–</div></div>
+      <div class="ag-dot"><div class="dot none">–</div></div>
+      <div class="ag-dot"><div class="dot active" style="background:var(--red);" title="Scaling fast — 6 rural deals">↑</div></div>
+      <div class="ag-dot"><div class="dot none">–</div></div>
+    </div>
+    <div class="ag-row">
+      <div class="ag-label">CanAm</div>
+      <div class="ag-dot"><div class="dot none" title="No new deals this week">–</div></div>
+      <div class="ag-dot"><div class="dot moderate">◑</div></div>
+      <div class="ag-dot"><div class="dot active" title="IIUSA Forum confirmed">✓</div></div>
+      <div class="ag-dot"><div class="dot moderate">◑</div></div>
+      <div class="ag-dot"><div class="dot moderate" title="$2.5B repaid published">◑</div></div>
+      <div class="ag-dot"><div class="dot moderate" style="background:var(--amber);" title="Steady threat">→</div></div>
+      <div class="ag-dot"><div class="dot none">–</div></div>
+    </div>
+    <div class="ag-row">
+      <div class="ag-label">CMB</div>
+      <div class="ag-dot"><div class="dot active" title="Group 102 Hillwood">✓</div></div>
+      <div class="ag-dot"><div class="dot moderate">◑</div></div>
+      <div class="ag-dot"><div class="dot none">–</div></div>
+      <div class="ag-dot"><div class="dot active" title="3,200 I-829 claim">✓</div></div>
+      <div class="ag-dot"><div class="dot active" title="$1.5B repaid + 3,200 I-829">✓</div></div>
+      <div class="ag-dot"><div class="dot low" title="HUA projects — low direct TIH threat">↓</div></div>
+      <div class="ag-dot"><div class="dot moderate" title="Historical SEC settlement">◑</div></div>
+    </div>
+    <div class="ag-row">
+      <div class="ag-label">Civitas</div>
+      <div class="ag-dot"><div class="dot active" title="Silverthorne I-956F">✓</div></div>
+      <div class="ag-dot"><div class="dot low">○</div></div>
+      <div class="ag-dot"><div class="dot none">–</div></div>
+      <div class="ag-dot"><div class="dot active" title="Dallas + San Diego approvals">✓</div></div>
+      <div class="ag-dot"><div class="dot low">○</div></div>
+      <div class="ag-dot"><div class="dot low" title="Niche / small scale">↓</div></div>
+      <div class="ag-dot"><div class="dot none" title="USCIS lawsuit dismissed">–</div></div>
+    </div>
+    <div class="ag-row">
+      <div class="ag-label">EB5 Capital</div>
+      <div class="ag-dot"><div class="dot moderate" title="Atlanta Woodrow (older)">◑</div></div>
+      <div class="ag-dot"><div class="dot low">○</div></div>
+      <div class="ag-dot"><div class="dot none">–</div></div>
+      <div class="ag-dot"><div class="dot none">–</div></div>
+      <div class="ag-dot"><div class="dot active" title="2 repayments announced">✓</div></div>
+      <div class="ag-dot"><div class="dot low" title="HUA — not competing with TIH">↓</div></div>
+      <div class="ag-dot"><div class="dot none">–</div></div>
+    </div>
+  </div>
+
+  <div class="sh"><h2>Legal & Regulatory Watch</h2><div class="line"></div></div>
+
+  <div style="background:var(--green-light);border:1px solid var(--green);border-radius:8px;padding:12px 18px;margin-bottom:20px;font-size:13px;color:var(--green);font-weight:600;">
+    ✓ No new legal proceedings, SEC enforcement actions, or lawsuits identified against any monitored competitor during this reporting period.
+  </div>
+
+  <div style="background:var(--white);border-radius:10px;border:1px solid var(--gray-light);overflow:hidden;">
+  <table class="legal-t">
+    <thead>
+      <tr>
+        <th>Competitor</th>
+        <th>Matter</th>
+        <th>Status</th>
+        <th>TIH Relevance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>CMB</strong></td>
+        <td>SEC Settlement — unregistered securities (2018)</td>
+        <td><span class="spill s-resolved">Resolved</span></td>
+        <td>Use as due diligence talking point if investors compare. $11.585M settlement. No current operations impact.</td>
+      </tr>
+      <tr>
+        <td><strong>CMB</strong></td>
+        <td>Investor litigation — Century Plaza project</td>
+        <td><span class="spill s-watch">Monitor</span></td>
+        <td>Historical investor dispute. No recent filings. Monitor for any resurfacing in investor forums.</td>
+      </tr>
+      <tr>
+        <td><strong>Civitas + EB5 Capital</strong></td>
+        <td>Joint USCIS lawsuit — redeployment policy</td>
+        <td><span class="spill s-resolved">Dismissed</span></td>
+        <td>Voluntarily dismissed Feb 2025 after USCIS provided assurances. No active risk.</td>
+      </tr>
+      <tr>
+        <td><strong>SEC (Industry-wide)</strong></td>
+        <td>Krish Kumar — $7.8M fraudulent fund (Mar 26, 2026)</td>
+        <td><span class="spill s-watch">Monitor</span></td>
+        <td>Non-competitor but signals active SEC scrutiny. EB5 United should ensure all referral partners are I-956K registered. Use as investor education: vetting operators matters.</td>
+      </tr>
+      <tr>
+        <td><strong>EB5 United / TIH</strong></td>
+        <td>No active matters</td>
+        <td><span class="spill s-clear">Clear</span></td>
+        <td>No legal proceedings identified. All referral partners should be audited for I-956K compliance.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+</div><!-- /monitor -->
+
+</div><!-- /main -->
+</div><!-- /proj-tih -->
+
+<!-- ══════════════════════════════════════════
+     PROJECT PANE: CORMONT — DEER VALLEY, UT
+══════════════════════════════════════════ -->
+<div class="proj-pane" id="proj-cormont" data-info="Rural TEA · Deer Valley, UT">
+<div class="main">
+
+<div class="page active" data-tab="overview">
+  <div class="sh"><h2>Cormont — Deer Valley East Village, Utah</h2><div class="line"></div><div class="badge">Rural TEA · Luxury Residential</div></div>
+  <div class="exec-box" style="margin-bottom:28px;">
+    <div class="exec-label">PROJECT OVERVIEW</div>
+    <p>Cormont is a landmark luxury residential community in Deer Valley East Village, Utah — part of the largest ski resort expansion in North America. Developer Reef is delivering ski-in/ski-out luxury residences at the center of a destination that will host the <strong style="color:var(--gold-light);">2034 Olympic Winter Games</strong>. As a Rural TEA project, Cormont qualifies for priority USCIS processing and the $800,000 investment minimum. Less than one hour from Salt Lake City International Airport, Deer Valley is one of America's most sought-after mountain destinations — and Cormont puts EB-5 investors at the front of its most transformative development phase.</p>
+  </div>
+  <div class="stat-grid" style="margin-bottom:28px;">
+    <div class="stat-card"><div class="stat-label">TEA Type</div><div class="stat-val" style="font-size:22px;">Rural</div><div class="stat-sub">Priority USCIS processing</div></div>
+    <div class="stat-card"><div class="stat-label">Investment Minimum</div><div class="stat-val">$800K</div><div class="stat-sub">TEA-qualified threshold</div></div>
+    <div class="stat-card"><div class="stat-label">Asset Class</div><div class="stat-val" style="font-size:20px;">Luxury Residential</div><div class="stat-sub">Ski-in/ski-out community</div></div>
+    <div class="stat-card"><div class="stat-label">Developer</div><div class="stat-val" style="font-size:18px;">Reef</div><div class="stat-sub">Destination community specialists</div></div>
+    <div class="stat-card"><div class="stat-label">Location Catalyst</div><div class="stat-val" style="font-size:16px;">2034 Olympics</div><div class="stat-sub">Deer Valley designated venue</div></div>
+  </div>
+  <div class="sh" style="margin-bottom:16px;"><h3 style="font-size:15px;">Competitive Position</h3><div class="line"></div></div>
+  <div class="dm-row" style="margin-bottom:12px;">
+    <div class="dm-cell dm-hdr">Factor</div><div class="dm-cell dm-hdr">Cormont Advantage</div><div class="dm-cell dm-hdr">Primary Competitor Threat</div>
+  </div>
+  <div class="dm-row"><div class="dm-cell"><strong>Asset Credibility</strong></div><div class="dm-cell" style="color:var(--green);">2034 Olympic venue is a verifiable, irrevocable catalyst — not a projection</div><div class="dm-cell">Civitas Silverthorne (CO ski resort) — similar mountain luxury but no Olympic driver</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Developer Track Record</strong></div><div class="dm-cell" style="color:var(--green);">Reef specializes in large-scale destination communities and resort residential</div><div class="dm-cell">EB5AN Simply Shenandoah (VA) — luxury resort but different market/asset class</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Market Demand</strong></div><div class="dm-cell" style="color:var(--green);">Deer Valley East Village expansion creates structural demand regardless of broader market</div><div class="dm-cell">Peachtree Gatlinburg Suites (TN) — competing for resort-focused EB-5 investors</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Processing Speed</strong></div><div class="dm-cell" style="color:var(--green);">Rural TEA = ~5 month avg I-526E (EB5 United platform track record)</div><div class="dm-cell">All rural competitors have same set-aside advantage</div></div>
+  <div style="margin-top:28px;padding:18px 22px;background:var(--navy);border-radius:10px;color:var(--white);">
+    <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold-light);margin-bottom:8px;">Cormont One-Sentence Investor Pitch</div>
+    <div style="font-weight:700;font-size:15px;line-height:1.5;">"Cormont places investors in Deer Valley East Village — the only US ski destination hosting the 2034 Olympics — as a Rural TEA project with priority processing and a developer with decades of destination community experience."</div>
+  </div>
+</div>
+
+<div class="page" data-tab="matchup">
+  <div class="sh"><h2>Cormont vs. Competing Resort/Residential Projects</h2><div class="line"></div><div class="badge">Asset Class: Ski Resort Luxury Residential</div></div>
+  <p style="font-size:13px;color:var(--gray-text);margin-bottom:20px;">Cormont competes primarily against other rural TEA ski/mountain resort projects targeting the same investor profile: high-net-worth investors seeking branded luxury real estate stories.</p>
+  <div style="overflow-x:auto;"><table class="matchup">
+    <thead><tr><th>Criteria</th><th style="background:#5a3e1b;color:#fff;">Cormont<br><small>EB5U · Deer Valley UT</small></th><th>Shenandoah<br><small>EB5AN · VA</small></th><th>Gatlinburg Suites<br><small>Peachtree · TN</small></th><th>Silverthorne<br><small>Civitas · CO</small></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Asset Class</strong></td><td class="win">Ski luxury residential</td><td>Wellness resort</td><td>Hotel suites</td><td>Mountain residential</td></tr>
+      <tr><td><strong>TEA Type</strong></td><td class="win">Rural ✓</td><td class="win">Rural ✓</td><td class="win">Rural ✓</td><td class="win">Rural ✓</td></tr>
+      <tr><td><strong>Olympic Catalyst</strong></td><td class="win">2034 Olympics venue ✓</td><td class="lose">None</td><td class="lose">None</td><td class="lose">None</td></tr>
+      <tr><td><strong>Market Size</strong></td><td class="win">Largest US ski resort expansion</td><td>Established VA market</td><td>Gatlinburg tourist market</td><td>Colorado ski corridor</td></tr>
+      <tr><td><strong>Airport Access</strong></td><td class="win">&lt;1hr from SLC Int'l</td><td>~1hr DC area</td><td>~1hr Knoxville</td><td>~2hr Denver</td></tr>
+      <tr><td><strong>Developer</strong></td><td class="win">Reef (destination community specialist)</td><td>Undisclosed</td><td>Peachtree Group</td><td>Civitas</td></tr>
+      <tr><td><strong>EB5U Track Record</strong></td><td class="win">800+ I-526E approvals, 510+ I-829</td><td class="lose">EB5AN — 0 I-829 approvals</td><td class="lose">Peachtree — institutional, limited EB-5 track</td><td class="lose">Civitas — newer rural offering</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="page" data-tab="battlecards">
+  <div class="sh"><h2>Cormont Sales Battlecards</h2><div class="line"></div><div class="badge">Resort Luxury Residential Segment</div></div>
+  <div class="bc-grid">
+    <div class="bc"><div class="bc-name">EB5AN <span style="background:#fee2e2;color:#c0392b;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:8px;">HIGHEST THREAT</span><br><small>Simply Shenandoah (VA)</small></div>
+      <div class="their-pitch">"#1 rural TEA operator, 25 approved projects, 700+ rural I-526E approvals. Simply Shenandoah is a luxury wellness resort near DC."</div>
+      <div style="margin-top:14px;"><div class="ci-row-title">Cormont Counter</div>
+        <div class="ci-row-body"><strong>Olympic irreversibility vs. resort speculation:</strong> Deer Valley's 2034 Olympic designation is a government-confirmed catalyst — demand is structural. A Virginia wellness resort depends on hospitality trends and management execution. Cormont investors are buying into a market that's already won the most prestigious sporting event designation in the world.<br><br><strong>EB5AN has zero I-829 approvals in their history.</strong> EB5 United has 510+ permanent green cards issued. When an investor asks "what happens after I-526E?" — we have a real answer; EB5AN does not.</div>
+      </div>
+    </div>
+    <div class="bc"><div class="bc-name">Civitas <span style="background:#fef3c7;color:#d97706;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:8px;">MODERATE THREAT</span><br><small>Silverthorne CO</small></div>
+      <div class="their-pitch">"Institutional-grade rural TEA mountain residential project in Colorado's ski corridor with strong developer credentials."</div>
+      <div style="margin-top:14px;"><div class="ci-row-title">Cormont Counter</div>
+        <div class="ci-row-body"><strong>Deer Valley vs. Colorado ski corridor:</strong> Deer Valley has been ranked the #1 ski resort in the US multiple times. It is ski-only (no snowboards), ensuring a premium, uncrowded experience. The 2034 Olympics designation creates a once-in-a-generation infrastructure investment wave that Colorado ski resorts cannot match.<br><br><strong>EB5 United platform track record:</strong> Civitas is newer to rural EB-5. EB5 United has 15+ years, $1.7B+ raised, 3,000+ green cards — the platform matters as much as the project.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" data-tab="country">
+  <div class="sh"><h2>Cormont — Country Targeting</h2><div class="line"></div><div class="badge">Best Markets for Deer Valley Luxury Residential Story</div></div>
+  <div class="ci-grid">
+    <div class="ci-card"><div class="ci-hdr">🇨🇳 China <span style="font-size:11px;font-weight:600;">Primary market · Luxury brand resonance</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why Cormont Works for Chinese Investors</div><div class="ci-row-body">Chinese HNW investors are brand-driven. Deer Valley's reputation as America's premier ski resort (ranked #1 multiple times), combined with the 2034 Olympic designation, creates a prestige narrative that resonates deeply. The rural set-aside bypasses China's 10-year unreserved backlog entirely. Cormont's luxury residential positioning aligns with Chinese investor preference for tangible real estate assets.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"America's #1 ski resort, 2034 Olympic venue, Rural TEA — bypasses the 10-year backlog entirely."</div></div></div>
+    </div>
+    <div class="ci-card"><div class="ci-hdr">🇰🇷 South Korea <span style="font-size:11px;font-weight:600;">High-growth · Strong ski culture</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why Cormont Works for Korean Investors</div><div class="ci-row-body">South Korea has the highest ski participation rate in Asia. Korean HNW families are deeply familiar with mountain resort culture and luxury ski properties. The 2034 Olympics connection is particularly compelling — Korea hosted the 2018 Pyeongchang Winter Olympics and has strong affinity for the Olympic brand. No EB-5 backlog for Korean nationals.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Deer Valley 2034 Olympics — the same prestige as Pyeongchang, but as a US green card investment."</div></div></div>
+    </div>
+    <div class="ci-card"><div class="ci-hdr">🇮🇳 India <span style="font-size:11px;font-weight:600;">H-1B tech professionals · AOS path</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why Cormont Works for Indian Investors</div><div class="ci-row-body">Indian H-1B investors living in Salt Lake City, Denver, or Bay Area tech hubs are the natural audience for Cormont. Rural TEA means zero retrogression risk and concurrent AOS filing. The proximity to SLC airport (&lt;1hr) is a tangible lifestyle benefit for US-based Indian investors. The Olympic story is a premium brand anchor for investors who are risk-averse and want a verifiable demand catalyst.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Rural TEA = zero retrogression + AOS concurrent filing. Deer Valley 2034 Olympics = verifiable demand. One project solves both problems."</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" data-tab="monitor">
+  <div class="sh"><h2>Competitor Activity — Cormont Context</h2><div class="line"></div></div>
+  <p style="font-size:13px;color:var(--gray-text);margin-bottom:20px;">Cormont's primary competitive threats are EB5AN (Simply Shenandoah) and Civitas (Silverthorne) for the mountain/resort luxury investor segment. Monitor these two firms' marketing activity in ski resort and luxury residential channels.</p>
+  <div style="padding:18px 22px;background:var(--off);border:1px solid var(--gray-light);border-radius:10px;margin-bottom:20px;">
+    <strong>Key signals to watch:</strong>
+    <ul style="margin-top:10px;padding-left:18px;line-height:2;">
+      <li>EB5AN webinar activity targeting ski/resort investor segments</li>
+      <li>Civitas Silverthorne sales pace and marketing spend (CO ski media)</li>
+      <li>Any new rural luxury residential project launches from CanAm or CMB</li>
+      <li>Deer Valley East Village press coverage — amplify EB5 United's position in any coverage</li>
+      <li>2034 Olympics Deer Valley milestone announcements — use as organic marketing triggers</li>
+    </ul>
+  </div>
+  <p style="font-size:12px;color:var(--gray-mid);">For full firm-level competitor activity matrix, see the TIH project profile → Activity Monitor tab.</p>
+</div>
+
+</div><!-- /main -->
+</div><!-- /proj-cormont -->
+
+<!-- ══════════════════════════════════════════
+     PROJECT PANE: LAKEFRONT ESTATES & VILLAS — OKEECHOBEE, FL
+══════════════════════════════════════════ -->
+<div class="proj-pane" id="proj-lakefront" data-info="Rural TEA · Okeechobee, FL">
+<div class="main">
+
+<div class="page active" data-tab="overview">
+  <div class="sh"><h2>Lakefront Estates & Villas — Okeechobee, FL</h2><div class="line"></div><div class="badge">Rural TEA · Master-Planned Community</div></div>
+  <div class="exec-box" style="margin-bottom:28px;">
+    <div class="exec-label">PROJECT OVERVIEW</div>
+    <p>Lakefront Estates & Villas is a large-scale master-planned community in Glades County, Florida — a phased development with <strong style="color:var(--gold-light);">1,000 for-sale residential lots, 300 rental units, and 780,000 sq ft of commercial space</strong>. Developer Accurate is building a full-service lakefront destination in one of Florida's fastest-growing sunbelt regions. Critically, this is the most USCIS-advanced EB5 United project — with <strong style="color:var(--gold-light);">I-956F, I-526E, and I-485 approvals already in hand</strong>, making it the only EB5 United offering where investors can see peer green cards already issued. Rural TEA designation provides priority processing and the $800K minimum.</p>
+  </div>
+  <div class="stat-grid" style="margin-bottom:28px;">
+    <div class="stat-card"><div class="stat-label">USCIS Stage</div><div class="stat-val" style="font-size:16px;">I-485 Approved</div><div class="stat-sub">Most advanced in portfolio</div></div>
+    <div class="stat-card"><div class="stat-label">Residential Units</div><div class="stat-val">1,300+</div><div class="stat-sub">1,000 lots + 300 rentals</div></div>
+    <div class="stat-card"><div class="stat-label">Commercial Space</div><div class="stat-val" style="font-size:18px;">780K sqft</div><div class="stat-sub">Leasable commercial</div></div>
+    <div class="stat-card"><div class="stat-label">Developer</div><div class="stat-val" style="font-size:18px;">Accurate</div><div class="stat-sub">Master-plan specialist</div></div>
+    <div class="stat-card"><div class="stat-label">TEA Type</div><div class="stat-val" style="font-size:22px;">Rural</div><div class="stat-sub">Glades County, FL</div></div>
+  </div>
+  <div class="sh" style="margin-bottom:16px;"><h3 style="font-size:15px;">Competitive Position</h3><div class="line"></div></div>
+  <div class="dm-row"><div class="dm-cell dm-hdr">Factor</div><div class="dm-cell dm-hdr">Lakefront Advantage</div><div class="dm-cell dm-hdr">Competitor Gap</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>USCIS Progress</strong></div><div class="dm-cell" style="color:var(--green);">I-485 already approved — peers in green card conditional residency</div><div class="dm-cell">No competitor can show I-485 approvals on an active project</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Scale</strong></div><div class="dm-cell" style="color:var(--green);">1,300+ units + 780K sqft commercial = multi-phase job engine</div><div class="dm-cell">Most EB-5 projects are single-building or small resort phases</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Florida Sunbelt Story</strong></div><div class="dm-cell" style="color:var(--green);">Florida population growth (fastest-growing large state) drives residential demand</div><div class="dm-cell">Mountain/resort projects don't have this macro tailwind</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Latin American Appeal</strong></div><div class="dm-cell" style="color:var(--green);">Florida is the #1 US destination for LATAM HNW investors — natural affinity</div><div class="dm-cell">Texas/Montana/Idaho projects have weaker LATAM resonance</div></div>
+  <div style="margin-top:28px;padding:18px 22px;background:var(--navy);border-radius:10px;color:var(--white);">
+    <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold-light);margin-bottom:8px;">One-Sentence Investor Pitch</div>
+    <div style="font-weight:700;font-size:15px;line-height:1.5;">"Lakefront Estates is EB5 United's most USCIS-advanced project — with I-485 approvals already in hand — a phased masterplan community in Florida's Rural TEA with priority processing and peer investors already in conditional residency."</div>
+  </div>
+</div>
+
+<div class="page" data-tab="matchup">
+  <div class="sh"><h2>Lakefront vs. Competing Residential/Masterplan Projects</h2><div class="line"></div><div class="badge">Asset Class: Residential Masterplan</div></div>
+  <div style="overflow-x:auto;"><table class="matchup">
+    <thead><tr><th>Criteria</th><th style="background:#5a3e1b;color:#fff;">Lakefront Estates<br><small>EB5U · Okeechobee FL</small></th><th>Waterview<br><small>CanAm</small></th><th>Lakeview Landing<br><small>EB5AN · TX</small></th><th>Sugar Mtn<br><small>Peachtree · NC</small></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Asset Class</strong></td><td class="win">Masterplan community (res + commercial)</td><td>Residential</td><td>Residential (289 units)</td><td>Resort residential</td></tr>
+      <tr><td><strong>USCIS Progress</strong></td><td class="win">I-485 approved ✓</td><td class="lose">I-526E stage</td><td class="lose">I-526E stage</td><td class="lose">I-526E stage</td></tr>
+      <tr><td><strong>TEA Type</strong></td><td class="win">Rural ✓</td><td class="win">Rural ✓</td><td class="win">Rural ✓</td><td class="win">Rural + HUA ✓</td></tr>
+      <tr><td><strong>Scale</strong></td><td class="win">1,300+ units + 780K sqft commercial</td><td>Not disclosed</td><td>289 units</td><td>538 projected jobs</td></tr>
+      <tr><td><strong>State Growth Story</strong></td><td class="win">Florida — fastest-growing large state</td><td>Not disclosed</td><td>Texas</td><td>North Carolina</td></tr>
+      <tr><td><strong>LATAM Distribution</strong></td><td class="win">Florida = natural LATAM hub</td><td>Limited</td><td>Limited</td><td>No</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="page" data-tab="battlecards">
+  <div class="sh"><h2>Lakefront Sales Battlecards</h2><div class="line"></div><div class="badge">Masterplan Residential Segment</div></div>
+  <div class="bc-grid">
+    <div class="bc"><div class="bc-name">CanAm <span style="background:#fef3c7;color:#d97706;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:8px;">MODERATE THREAT</span><br><small>Waterview & other residential</small></div>
+      <div class="their-pitch">"39-year track record, trusted brand, multiple successful EB-5 raises and repayments to investors."</div>
+      <div style="margin-top:14px;"><div class="ci-row-title">Lakefront Counter</div>
+        <div class="ci-row-body"><strong>I-485 approvals already in hand.</strong> CanAm can point to historical track record. Lakefront can show current investors already in conditional residency. That is a real proof point no historical record can match.<br><br><strong>Scale difference:</strong> Lakefront's masterplan scope — 1,300+ units + 780K sqft commercial — creates a far larger job creation base than a typical CanAm single-building project. More jobs = more safety margin for petitions.</div>
+      </div>
+    </div>
+    <div class="bc"><div class="bc-name">EB5AN <span style="background:#fee2e2;color:#c0392b;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:8px;">HIGH THREAT</span><br><small>Lakeview Landing (TX)</small></div>
+      <div class="their-pitch">"25 approved projects, 700+ rural I-526E approvals, Lakeview Landing is a 289-unit residential community in Texas."</div>
+      <div style="margin-top:14px;"><div class="ci-row-title">Lakefront Counter</div>
+        <div class="ci-row-body"><strong>USCIS progress is the decisive differentiator.</strong> EB5AN has zero I-829 approvals across all 25 projects. Lakefront has I-485 approvals — investors are already in conditional residency. This is not a comparison between two similar-stage projects; it is a comparison between a proven outcome and a promise.<br><br><strong>Florida vs. Texas:</strong> For Latin American and international investors, Florida's geographic proximity, cultural familiarity, and HNW real estate market are a stronger draw than interior Texas.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" data-tab="country">
+  <div class="sh"><h2>Lakefront — Country Targeting</h2><div class="line"></div><div class="badge">Best Markets: Latin America · India · China</div></div>
+  <div class="ci-grid">
+    <div class="ci-card"><div class="ci-hdr">🌎 Latin America <span style="font-size:11px;font-weight:600;">Brazil · Mexico · Colombia — Florida affinity</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why Lakefront Works</div><div class="ci-row-body">Florida is the undisputed gateway for Latin American HNW families. Miami, Fort Lauderdale, and South Florida are already established LATAM investment hubs. Okeechobee's Rural TEA status means the $800K minimum applies — but the Florida brand resonance, proximity to LATAM flight routes, and cultural familiarity with the state make this a natural conversation starter. No retrogression risk for Brazil, Mexico, or Colombia nationals.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Florida Rural TEA — the US state closest to Latin America, with I-485 approvals already in hand and the lowest EB-5 investment threshold."</div></div></div>
+    </div>
+    <div class="ci-card"><div class="ci-hdr">🇮🇳 India <span style="font-size:11px;font-weight:600;">H-1B · Florida tech/finance hub</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why Lakefront Works</div><div class="ci-row-body">Florida has a growing Indian-American tech and finance community (Tampa, Orlando, Miami). Rural TEA means concurrent AOS filing for Indians — bypassing retrogression entirely. The I-485 approvals already on record are a powerful risk-mitigation story for Indian investors who are risk-averse H-1B holders. The masterplan scale signals job creation safety.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Rural TEA + I-485 approvals already issued = the safest path for Indian investors worried about retrogression and petition denial risk."</div></div></div>
+    </div>
+    <div class="ci-card"><div class="ci-hdr">🇨🇳 China <span style="font-size:11px;font-weight:600;">Florida real estate brand · Rural set-aside bypass</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why Lakefront Works</div><div class="ci-row-body">Chinese investors are familiar with Florida real estate as a US investment destination. The masterplan residential story — multiple unit types, commercial anchor, phased development — aligns with Chinese investor familiarity with large-scale property developments. Rural TEA bypasses China's 10-year unreserved backlog. I-485 approvals on file show the process works.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Florida's Rural TEA masterplan community — bypasses the 10-year backlog with I-485 approvals already in the portfolio."</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" data-tab="monitor">
+  <div class="sh"><h2>Competitor Activity — Lakefront Context</h2><div class="line"></div></div>
+  <p style="font-size:13px;color:var(--gray-text);margin-bottom:20px;">Lakefront's primary threats are CanAm and EB5AN for the residential/masterplan investor segment. Watch for any Florida-based EB-5 competitor project launches — Florida is still underserved in the rural EB-5 market.</p>
+  <div style="padding:18px 22px;background:var(--off);border:1px solid var(--gray-light);border-radius:10px;margin-bottom:20px;">
+    <strong>Key signals to watch:</strong>
+    <ul style="margin-top:10px;padding-left:18px;line-height:2;">
+      <li>Any new Florida rural TEA project launches from competitors — first-mover advantage in Florida is significant</li>
+      <li>CanAm and EB5AN LATAM marketing activity (Brazil, Mexico, Colombia events)</li>
+      <li>Florida real estate market data (Okeechobee / Glades County growth metrics)</li>
+      <li>I-485 approval pace for Lakefront — this is the #1 differentiator to market actively</li>
+    </ul>
+  </div>
+  <p style="font-size:12px;color:var(--gray-mid);">For full firm-level competitor activity matrix, see the TIH project profile → Activity Monitor tab.</p>
+</div>
+
+</div><!-- /main -->
+</div><!-- /proj-lakefront -->
+
+<!-- ══════════════════════════════════════════
+     PROJECT PANE: YELLOWSTONE CLUB PHASE II — BIG SKY, MT
+══════════════════════════════════════════ -->
+<div class="proj-pane" id="proj-yc2" data-info="Rural TEA · Big Sky, MT">
+<div class="main">
+
+<div class="page active" data-tab="overview">
+  <div class="sh"><h2>Yellowstone Club Phase II — Big Sky, Montana</h2><div class="line"></div><div class="badge">Rural TEA · Ultra-Luxury Private Club Resort</div></div>
+  <div class="exec-box" style="margin-bottom:28px;">
+    <div class="exec-label">PROJECT OVERVIEW</div>
+    <p>Yellowstone Club Phase II is an EB-5 investment in one of the world's most exclusive private membership clubs — developed by <strong style="color:var(--gold-light);">CrossHarbor Capital Partners</strong> in partnership with <strong style="color:var(--gold-light);">Discovery Land Company</strong>, the globally recognized leader in ultra-luxury private residential communities. The Yellowstone Club has generated <strong style="color:var(--gold-light);">$5.12 billion in home sales over five years</strong> — a verifiable performance record that eliminates demand speculation. As a Rural TEA project, Phase II delivers priority USCIS processing at the $800K threshold. The fastest I-526E approval recorded for this project: <strong style="color:var(--gold-light);">3.9 months</strong> — the fastest in EB5 United's portfolio.</p>
+  </div>
+  <div class="stat-grid" style="margin-bottom:28px;">
+    <div class="stat-card"><div class="stat-label">Club Home Sales (5 Years)</div><div class="stat-val">$5.12B</div><div class="stat-sub">Verifiable demand track record</div></div>
+    <div class="stat-card"><div class="stat-label">Fastest I-526E</div><div class="stat-val">3.9 mo</div><div class="stat-sub">Fastest in EB5U portfolio</div></div>
+    <div class="stat-card"><div class="stat-label">Developer</div><div class="stat-val" style="font-size:16px;">CrossHarbor + Discovery</div><div class="stat-sub">World-class operator pairing</div></div>
+    <div class="stat-card"><div class="stat-label">TEA Type</div><div class="stat-val" style="font-size:22px;">Rural</div><div class="stat-sub">Priority processing</div></div>
+    <div class="stat-card"><div class="stat-label">EB5U EB-5 History at YC</div><div class="stat-val">4 raises</div><div class="stat-sub">Phase I completed & repaid</div></div>
+  </div>
+  <div class="sh" style="margin-bottom:16px;"><h3 style="font-size:15px;">Competitive Position</h3><div class="line"></div></div>
+  <div class="dm-row"><div class="dm-cell dm-hdr">Factor</div><div class="dm-cell dm-hdr">YC Phase II Advantage</div><div class="dm-cell dm-hdr">Competitor Gap</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Brand Cachet</strong></div><div class="dm-cell" style="color:var(--green);">"One of the most exclusive clubs in the world" — globally recognized HNW brand</div><div class="dm-cell">No competitor EB-5 project has equivalent brand recognition among global ultra-HNW</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Sales Track Record</strong></div><div class="dm-cell" style="color:var(--green);">$5.12B verified home sales — not projections</div><div class="dm-cell">All competitors rely on projected demand; YC Phase II has real sales history</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Processing Speed</strong></div><div class="dm-cell" style="color:var(--green);">3.9-month I-526E — fastest recorded in EB5U portfolio</div><div class="dm-cell">EB5AN average is longer; CMB HUA projects average 29+ months</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Operator Continuity</strong></div><div class="dm-cell" style="color:var(--green);">Same CrossHarbor/Discovery team across multiple YC EB-5 raises — proven exit and repayment</div><div class="dm-cell">Most competitors cannot show a completed, repaid EB-5 raise at the same asset</div></div>
+  <div style="margin-top:28px;padding:18px 22px;background:var(--navy);border-radius:10px;color:var(--white);">
+    <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold-light);margin-bottom:8px;">One-Sentence Investor Pitch</div>
+    <div style="font-weight:700;font-size:15px;line-height:1.5;">"Yellowstone Club Phase II — one of the world's most exclusive private clubs with $5.12B in verified home sales — Rural TEA with a 3.9-month I-526E approval record and a development team that has successfully raised and repaid EB-5 capital at this same asset."</div>
+  </div>
+</div>
+
+<div class="page" data-tab="matchup">
+  <div class="sh"><h2>YC Phase II vs. Competing Ultra-Luxury Resort Projects</h2><div class="line"></div><div class="badge">Asset Class: Ultra-Luxury Private Club / Resort</div></div>
+  <div style="overflow-x:auto;"><table class="matchup">
+    <thead><tr><th>Criteria</th><th style="background:#5a3e1b;color:#fff;">YC Phase II<br><small>EB5U · Big Sky MT</small></th><th>Shenandoah<br><small>EB5AN · VA</small></th><th>Gatlinburg<br><small>Peachtree · TN</small></th><th>CMB Projects<br><small>CMB · Various</small></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Brand Status</strong></td><td class="win">World's most exclusive ski club</td><td>Luxury wellness resort</td><td>Hotel suites (116 rooms)</td><td>Varied — no comparable brand</td></tr>
+      <tr><td><strong>Sales Track Record</strong></td><td class="win">$5.12B home sales (verified)</td><td class="lose">Pre-development</td><td class="lose">~$40M EB-5 raise</td><td class="lose">Project-specific</td></tr>
+      <tr><td><strong>Prior EB-5 Repayment at Same Asset</strong></td><td class="win">Yes — Phase I completed</td><td class="lose">No</td><td class="lose">No</td><td class="lose">Varies</td></tr>
+      <tr><td><strong>TEA Type</strong></td><td class="win">Rural ✓</td><td class="win">Rural ✓</td><td class="win">Rural ✓</td><td class="lose">Mostly HUA</td></tr>
+      <tr><td><strong>Fastest I-526E</strong></td><td class="win">3.9 months</td><td>Not disclosed</td><td>Not disclosed</td><td class="lose">HUA avg 29+ months</td></tr>
+      <tr><td><strong>EB5 United I-829 Track Record</strong></td><td class="win">510+ permanent green cards</td><td class="lose">0 I-829 approvals</td><td class="lose">Limited EB-5 track</td><td>Some I-829 history</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="page" data-tab="battlecards">
+  <div class="sh"><h2>YC Phase II Sales Battlecards</h2><div class="line"></div><div class="badge">Ultra-Luxury / Ultra-HNW Segment</div></div>
+  <div class="bc-grid">
+    <div class="bc"><div class="bc-name">CMB <span style="background:#fef3c7;color:#d97706;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:8px;">MODERATE THREAT</span><br><small>HNW investor relationships</small></div>
+      <div class="their-pitch">"$3.8B+ raised, 30+ years in EB-5, trusted by Chinese and global HNW investors across multiple successful projects."</div>
+      <div style="margin-top:14px;"><div class="ci-row-title">YC Phase II Counter</div>
+        <div class="ci-row-body"><strong>HUA vs. Rural = 29 months vs. 3.9 months.</strong> CMB's projects are predominantly HUA. Their investors wait 29+ months for I-526E approval. YC Phase II investors have received approval in 3.9 months. For an ultra-HNW investor, processing speed is a service differentiator — not just a technicality.<br><br><strong>$5.12B in verified sales is not available at CMB.</strong> CMB's projects are financial structures. Yellowstone Club is a world-recognized brand with a proven, verifiable sales market. There is no comparable CMB project asset with this track record.</div>
+      </div>
+    </div>
+    <div class="bc"><div class="bc-name">EB5AN <span style="background:#fee2e2;color:#c0392b;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:8px;">HIGH THREAT</span><br><small>Simply Shenandoah (luxury resort pitch)</small></div>
+      <div class="their-pitch">"#1 rural TEA operator, 25 projects approved. Simply Shenandoah is a luxury wellness resort near Washington DC."</div>
+      <div style="margin-top:14px;"><div class="ci-row-title">YC Phase II Counter</div>
+        <div class="ci-row-body"><strong>Brand comparison is not close.</strong> Simply Shenandoah is a planned wellness resort. Yellowstone Club is an operating private club with $5.12B in verified home sales. These are not comparable assets — and sophisticated investors will see through the equivalence claim instantly.<br><br><strong>EB5AN has zero I-829 approvals.</strong> YC Phase II benefits from EB5 United's 510+ permanent green cards and the precedent of prior YC raises that completed and repaid. That is the difference between a promise and a proof.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" data-tab="country">
+  <div class="sh"><h2>YC Phase II — Country Targeting</h2><div class="line"></div><div class="badge">Primary: China · Middle East · South Korea</div></div>
+  <div class="ci-grid">
+    <div class="ci-card"><div class="ci-hdr">🇨🇳 China <span style="font-size:11px;font-weight:600;">Primary — ultra-HNW brand story</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why YC Phase II Works</div><div class="ci-row-body">Chinese ultra-HNW investors (top-tier family offices, entrepreneurs) recognize brand at this level. Yellowstone Club's global exclusivity ranking, $5.12B in home sales, and Discovery Land Company's portfolio track record are the right signals for this investor segment. Rural set-aside bypasses the 10-year backlog. 3.9-month processing history speaks directly to Chinese investors who have been burned by long HUA waits.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"The world's most exclusive ski club — $5.12B in home sales — Rural TEA bypasses China's 10-year backlog. 3.9-month I-526E. One raise, one outcome."</div></div></div>
+    </div>
+    <div class="ci-card"><div class="ci-hdr">🌍 Middle East <span style="font-size:11px;font-weight:600;">Ultra-HNW · Global mobility focus</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why YC Phase II Works</div><div class="ci-row-body">Middle Eastern HNW investors (UAE, Saudi Arabia, Kuwait) prioritize brand prestige, discretion, and global mobility. Yellowstone Club's exclusivity and membership-gated community structure aligns perfectly with this investor segment's values. US green card for the family, investment in one of the world's most prestigious private clubs — the narrative is complete and compelling. No retrogression risk for Middle Eastern nationals.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"US green card through investment in the world's most exclusive private club — Rural TEA, $800K, and a proven development team with prior completed raises at this same asset."</div></div></div>
+    </div>
+    <div class="ci-card"><div class="ci-hdr">🇰🇷 South Korea <span style="font-size:11px;font-weight:600;">Luxury brand affinity · Mountain culture</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why YC Phase II Works</div><div class="ci-row-body">Korean HNW investors are among the most brand-conscious in Asia. Yellowstone Club's global prestige ranking, proximity to iconic national parks (Yellowstone, Grand Teton), and mountain luxury positioning align with Korean HNW lifestyle preferences. No retrogression for Korean nationals. The 3.9-month processing story resonates with efficiency-focused Korean investors.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"World's most exclusive private ski club — near Yellowstone National Park — Rural TEA, 3.9-month I-526E, proven operator with prior completed raises."</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" data-tab="monitor">
+  <div class="sh"><h2>Competitor Activity — YC Phase II Context</h2><div class="line"></div></div>
+  <p style="font-size:13px;color:var(--gray-text);margin-bottom:20px;">YC Phase II competes in the ultra-luxury segment. CMB is the primary brand competitor for Chinese ultra-HNW investors. EB5AN is the volume competitor. Monitor CMB's China marketing activity and any new ultra-luxury rural project launches from established firms.</p>
+  <div style="padding:18px 22px;background:var(--off);border:1px solid var(--gray-light);border-radius:10px;margin-bottom:20px;">
+    <strong>Key signals to watch:</strong>
+    <ul style="margin-top:10px;padding-left:18px;line-height:2;">
+      <li>CMB China events and new project launches targeting ultra-HNW segment</li>
+      <li>Yellowstone Club home sales data — quarterly releases amplify the brand story</li>
+      <li>Discovery Land Company new project announcements — demonstrates operator credibility</li>
+      <li>Middle East EB-5 market growth signals (UAE/KSA advisor activity)</li>
+    </ul>
+  </div>
+  <p style="font-size:12px;color:var(--gray-mid);">For full firm-level competitor activity matrix, see the TIH project profile → Activity Monitor tab.</p>
+</div>
+
+</div><!-- /main -->
+</div><!-- /proj-yc2 -->
+
+<!-- ══════════════════════════════════════════
+     PROJECT PANE: YELLOWSTONE CLUB PHASE III — BIG SKY, MT
+══════════════════════════════════════════ -->
+<div class="proj-pane" id="proj-yc3" data-info="Rural TEA · Big Sky, MT (Pre-Construction)">
+<div class="main">
+
+<div class="page active" data-tab="overview">
+  <div class="sh"><h2>Yellowstone Club Phase III (Lodgeside) — Big Sky, Montana</h2><div class="line"></div><div class="badge">Rural TEA · Pre-Construction · Ultra-Luxury Lodge Residences</div></div>
+  <div class="exec-box" style="margin-bottom:28px;">
+    <div class="exec-label">PROJECT OVERVIEW</div>
+    <p>Yellowstone Club Phase III (Lodgeside) is the fifth EB-5 development at the Yellowstone Club in Big Sky, Montana — the world's most exclusive private ski and golf club. Developed by <strong style="color:var(--gold-light);">CrossHarbor Capital Partners</strong> in partnership with <strong style="color:var(--gold-light);">Discovery Land Company</strong>, Phase III offers investors pre-construction entry into the same operator and asset that has generated <strong style="color:var(--gold-light);">$5.12 billion in home sales over five years</strong>. As a Rural TEA project in pre-construction phase, Phase III represents the earliest — and potentially most advantageous — entry point for investors who missed Phase II.</p>
+  </div>
+  <div class="stat-grid" style="margin-bottom:28px;">
+    <div class="stat-card"><div class="stat-label">Status</div><div class="stat-val" style="font-size:18px;">Pre-Construction</div><div class="stat-sub">Earliest entry point</div></div>
+    <div class="stat-card"><div class="stat-label">YC EB-5 History</div><div class="stat-val">5th raise</div><div class="stat-sub">Same operator, proven exits</div></div>
+    <div class="stat-card"><div class="stat-label">Club Home Sales</div><div class="stat-val">$5.12B</div><div class="stat-sub">5-year verified track record</div></div>
+    <div class="stat-card"><div class="stat-label">Developer</div><div class="stat-val" style="font-size:16px;">CrossHarbor + Discovery</div><div class="stat-sub">Proven YC operator pairing</div></div>
+    <div class="stat-card"><div class="stat-label">TEA Type</div><div class="stat-val" style="font-size:22px;">Rural</div><div class="stat-sub">Priority USCIS processing</div></div>
+  </div>
+  <div class="sh" style="margin-bottom:16px;"><h3 style="font-size:15px;">Why Pre-Construction Matters</h3><div class="line"></div></div>
+  <div style="padding:18px 22px;background:var(--amber-light);border:1px solid var(--amber);border-radius:10px;margin-bottom:20px;">
+    <strong style="color:var(--amber);">RIA Grandfathering Deadline: September 30, 2026.</strong> Investors who subscribe to Phase III before this deadline lock in pre-RIA rules. Pre-construction phase means subscriptions are open now — Phase II investors who waited too long are now looking at Phase III as their access point to the Yellowstone Club EB-5 story.
+  </div>
+  <div class="dm-row"><div class="dm-cell dm-hdr">Factor</div><div class="dm-cell dm-hdr">YC Phase III Advantage</div><div class="dm-cell dm-hdr">Consideration</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Operator Track Record</strong></div><div class="dm-cell" style="color:var(--green);">Same CrossHarbor/Discovery team — 4 prior EB-5 raises at YC with successful outcomes</div><div class="dm-cell">Pre-construction = longer time to visible construction progress</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Brand Asset</strong></div><div class="dm-cell" style="color:var(--green);">$5.12B in YC home sales — the underlying asset is already proven</div><div class="dm-cell">Lodgeside is a new product category within YC — different from Phase II structure</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>RIA Urgency</strong></div><div class="dm-cell" style="color:var(--green);">Sept 30, 2026 deadline creates real subscription urgency for grandfathering</div><div class="dm-cell">All rural EB-5 projects share this deadline — not a unique differentiator</div></div>
+  <div style="margin-top:28px;padding:18px 22px;background:var(--navy);border-radius:10px;color:var(--white);">
+    <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold-light);margin-bottom:8px;">One-Sentence Investor Pitch</div>
+    <div style="font-weight:700;font-size:15px;line-height:1.5;">"Yellowstone Club Phase III is pre-construction entry into the world's most exclusive private club — the same operator that delivered Phase II — Rural TEA with priority processing and the Sept 30, 2026 RIA grandfathering deadline creating real urgency."</div>
+  </div>
+</div>
+
+<div class="page" data-tab="matchup">
+  <div class="sh"><h2>YC Phase III vs. Other Pre-Construction / Early-Stage Rural Projects</h2><div class="line"></div><div class="badge">Pre-Construction Comparison</div></div>
+  <div style="overflow-x:auto;"><table class="matchup">
+    <thead><tr><th>Criteria</th><th style="background:#5a3e1b;color:#fff;">YC Phase III<br><small>EB5U · Big Sky MT</small></th><th>Shenandoah<br><small>EB5AN · VA</small></th><th>Silverthorne<br><small>Civitas · CO</small></th><th>New EB5AN Projects<br><small>Various</small></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Operator Track Record at Same Asset</strong></td><td class="win">4 prior completed EB-5 raises at YC ✓</td><td class="lose">No prior raises at this asset</td><td class="lose">Civitas newer to rural EB-5</td><td class="lose">Varies by project</td></tr>
+      <tr><td><strong>Underlying Asset Performance</strong></td><td class="win">$5.12B home sales — verified</td><td class="lose">Pre-development — projected</td><td class="lose">Projected</td><td class="lose">Projected</td></tr>
+      <tr><td><strong>TEA Type</strong></td><td class="win">Rural ✓</td><td class="win">Rural ✓</td><td class="win">Rural ✓</td><td class="win">Rural ✓</td></tr>
+      <tr><td><strong>Brand Recognition (Global HNW)</strong></td><td class="win">Globally recognized — "most exclusive club in the world"</td><td class="lose">Limited — regional wellness resort</td><td class="lose">Limited</td><td class="lose">Varies</td></tr>
+      <tr><td><strong>EB5 United I-829 Track Record</strong></td><td class="win">510+ green cards issued</td><td class="lose">0 I-829 approvals (EB5AN)</td><td class="lose">Limited Civitas track record</td><td class="lose">0 I-829 approvals</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="page" data-tab="battlecards">
+  <div class="sh"><h2>YC Phase III Sales Battlecards</h2><div class="line"></div><div class="badge">Pre-Construction Ultra-Luxury Segment</div></div>
+  <div class="bc-grid">
+    <div class="bc"><div class="bc-name">EB5AN <span style="background:#fee2e2;color:#c0392b;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:8px;">HIGH THREAT</span><br><small>Multiple pre-construction rural pitches</small></div>
+      <div class="their-pitch">"25 USCIS-approved projects — we have the most pre-construction EB-5 experience in the rural TEA market."</div>
+      <div style="margin-top:14px;"><div class="ci-row-title">YC Phase III Counter</div>
+        <div class="ci-row-body"><strong>25 registrations ≠ 25 successful investor outcomes.</strong> EB5AN has registered 25 projects with USCIS — they have zero I-829 approvals across all of them. YC Phase III is the 5th EB-5 raise at Yellowstone Club, where prior raises have completed and repaid capital. The comparison is between a project count and a performance record.<br><br><strong>Pre-construction at an already-proven brand.</strong> EB5AN's pre-construction projects are greenfield — you are betting on an unproven asset. YC Phase III pre-construction is at an asset that has already generated $5.12B in real home sales. The risk profile is categorically different.</div>
+      </div>
+    </div>
+    <div class="bc"><div class="bc-name">Civitas <span style="background:#fef3c7;color:#d97706;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:8px;">MODERATE THREAT</span><br><small>Silverthorne CO — institutional rural pitch</small></div>
+      <div class="their-pitch">"Institutional-grade rural TEA project in Colorado's ski corridor — strong developer and structured deal."</div>
+      <div style="margin-top:14px;"><div class="ci-row-title">YC Phase III Counter</div>
+        <div class="ci-row-body"><strong>Yellowstone Club vs. "Colorado ski corridor."</strong> Silverthorne is part of Colorado's broader ski market. Yellowstone Club is a gated, members-only private club — they are not the same investor experience or brand. For HNW investors who care about exclusivity, the comparison ends there.<br><br><strong>Track record at the same asset.</strong> Civitas is newer to the rural EB-5 market. EB5 United has completed prior raises at Yellowstone Club specifically — the operator continuity and institutional knowledge are already demonstrated.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" data-tab="country">
+  <div class="sh"><h2>YC Phase III — Country Targeting</h2><div class="line"></div><div class="badge">Same ultra-HNW markets as Phase II — with RIA deadline urgency</div></div>
+  <div class="ci-grid">
+    <div class="ci-card"><div class="ci-hdr">🇨🇳 China <span style="font-size:11px;font-weight:600;">Backlog bypass + brand prestige</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Fifth EB-5 raise at the world's most exclusive ski club — Rural TEA bypasses China's 10-year backlog, same CrossHarbor/Discovery operator with prior completed raises, September 30, 2026 grandfathering deadline."</div></div></div>
+    </div>
+    <div class="ci-card"><div class="ci-hdr">🇮🇳 India <span style="font-size:11px;font-weight:600;">AOS path + ultra-luxury brand</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Rural TEA = zero retrogression + AOS concurrent filing. Pre-construction entry into the world's most exclusive private club — before it sells out. RIA deadline September 30, 2026."</div></div></div>
+    </div>
+    <div class="ci-card"><div class="ci-hdr">🌍 Middle East / Global HNW <span style="font-size:11px;font-weight:600;">Prestige + early entry</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Pre-construction access to Yellowstone Club — the world's most exclusive private ski and golf club. Rural TEA, $800K, proven operator, RIA deadline September 30, 2026. This is the last entry point before construction begins."</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" data-tab="monitor">
+  <div class="sh"><h2>Competitor Activity — YC Phase III Context</h2><div class="line"></div></div>
+  <p style="font-size:13px;color:var(--gray-text);margin-bottom:20px;">YC Phase III's window is the Sept 30, 2026 RIA grandfathering deadline. The competitive monitor for Phase III is primarily about which competitors are also running RIA deadline urgency campaigns — and whether EB5AN or CMB is launching new ultra-luxury rural projects targeting the same HNW segment.</p>
+  <div style="padding:18px 22px;background:var(--off);border:1px solid var(--gray-light);border-radius:10px;margin-bottom:20px;">
+    <strong>Key signals to watch:</strong>
+    <ul style="margin-top:10px;padding-left:18px;line-height:2;">
+      <li>EB5AN or CMB "RIA deadline" marketing campaigns — track their urgency messaging vs. YC Phase III's</li>
+      <li>Any new pre-construction ultra-luxury rural project announcements from Civitas or CanAm</li>
+      <li>CrossHarbor/Discovery Land Company public announcements about YC Phase III construction milestones</li>
+      <li>YC home sales quarterly data — amplify any record-breaking figures in outreach</li>
+    </ul>
+  </div>
+  <p style="font-size:12px;color:var(--gray-mid);">For full firm-level competitor activity matrix, see the TIH project profile → Activity Monitor tab.</p>
+</div>
+
+</div><!-- /main -->
+</div><!-- /proj-yc3 -->
+
+<!-- ══════════════════════════════════════════
+     PROJECT PANE: LONG COVE — CEDAR CREEK LAKE, TX
+══════════════════════════════════════════ -->
+<div class="proj-pane" id="proj-longcove" data-info="Rural TEA · Cedar Creek Lake, TX">
+<div class="main">
+
+<div class="page active" data-tab="overview">
+  <div class="sh"><h2>Long Cove — Cedar Creek Lake, Texas</h2><div class="line"></div><div class="badge">Rural TEA · Luxury Lakefront Golf Community</div></div>
+  <div class="exec-box" style="margin-bottom:28px;">
+    <div class="exec-label">PROJECT OVERVIEW</div>
+    <p>Long Cove is a luxury lakefront golf community on Cedar Creek Lake in East Texas — one hour from Dallas — developed by <strong style="color:var(--gold-light);">Don McNamara of Hamstead Holdings</strong>. Unlike most EB-5 projects, Long Cove is not speculative: the community has been operating since 2012, with <strong style="color:var(--gold-light);">233+ homes developed and sold and $650 million+ in total real estate sales</strong>. The EB-5 investment funds the next phase of an already-proven, already-operating community. Rural TEA designation provides priority processing and the $800K minimum. The primary buyer market — affluent Dallas-area families — is one of the strongest second-home markets in the US.</p>
+  </div>
+  <div class="stat-grid" style="margin-bottom:28px;">
+    <div class="stat-card"><div class="stat-label">Homes Developed & Sold</div><div class="stat-val">233+</div><div class="stat-sub">Operating since 2012</div></div>
+    <div class="stat-card"><div class="stat-label">Total Real Estate Sales</div><div class="stat-val">$650M+</div><div class="stat-sub">Verified market traction</div></div>
+    <div class="stat-card"><div class="stat-label">Developer</div><div class="stat-val" style="font-size:16px;">Don McNamara</div><div class="stat-sub">Hamstead Holdings</div></div>
+    <div class="stat-card"><div class="stat-label">Location</div><div class="stat-val" style="font-size:16px;">1hr from Dallas</div><div class="stat-sub">Largest US second-home market</div></div>
+    <div class="stat-card"><div class="stat-label">TEA Type</div><div class="stat-val" style="font-size:22px;">Rural</div><div class="stat-sub">East Texas · Cedar Creek Lake</div></div>
+  </div>
+  <div class="sh" style="margin-bottom:16px;"><h3 style="font-size:15px;">Competitive Position</h3><div class="line"></div></div>
+  <div class="dm-row"><div class="dm-cell dm-hdr">Factor</div><div class="dm-cell dm-hdr">Long Cove Advantage</div><div class="dm-cell dm-hdr">Competitor Gap</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Operating History</strong></div><div class="dm-cell" style="color:var(--green);">Operating since 2012 — EB-5 funds next phase of proven community, not greenfield speculation</div><div class="dm-cell">Almost all competitor EB-5 projects are new construction with no operating history at the site</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Sales Track Record</strong></div><div class="dm-cell" style="color:var(--green);">$650M+ in verified sales, 233+ homes — demand is demonstrated, not projected</div><div class="dm-cell">Competitor projects project future demand; Long Cove has current market evidence</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Primary Market</strong></div><div class="dm-cell" style="color:var(--green);">Dallas metro — one of the fastest-growing metros in the US, with strongest second-home demand in Texas</div><div class="dm-cell">Resort projects in VA, TN, CO target more diffuse second-home markets</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Texas + India Overlap</strong></div><div class="dm-cell" style="color:var(--green);">Dallas has the 2nd largest Indian-American H-1B population in the US — natural pipeline for local awareness</div><div class="dm-cell">Montana, Idaho, Virginia projects have weaker overlap with Dallas Indian-American community</div></div>
+  <div style="margin-top:28px;padding:18px 22px;background:var(--navy);border-radius:10px;color:var(--white);">
+    <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold-light);margin-bottom:8px;">One-Sentence Investor Pitch</div>
+    <div style="font-weight:700;font-size:15px;line-height:1.5;">"Long Cove has $650M+ in verified real estate sales and 233+ homes already sold since 2012 — the EB-5 investment funds the next phase of a proven, operating lakefront golf community one hour from Dallas, as a Rural TEA project with priority processing."</div>
+  </div>
+</div>
+
+<div class="page" data-tab="matchup">
+  <div class="sh"><h2>Long Cove vs. Competing Residential Community Projects</h2><div class="line"></div><div class="badge">Asset Class: Luxury Lakefront / Golf Community</div></div>
+  <div style="overflow-x:auto;"><table class="matchup">
+    <thead><tr><th>Criteria</th><th style="background:#5a3e1b;color:#fff;">Long Cove<br><small>EB5U · Cedar Creek TX</small></th><th>Lakeview Landing<br><small>EB5AN · TX</small></th><th>Waterview<br><small>CanAm</small></th><th>TIH<br><small>EB5U · Uvalde TX</small></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Operating History</strong></td><td class="win">Operating since 2012 — $650M+ sales</td><td class="lose">Under construction — no history</td><td class="lose">Not disclosed</td><td class="tie">Under construction — different asset class</td></tr>
+      <tr><td><strong>Asset Class</strong></td><td class="win">Lakefront golf community (lifestyle)</td><td>Residential (289 units)</td><td>Residential</td><td>Infrastructure</td></tr>
+      <tr><td><strong>TEA Type</strong></td><td class="win">Rural ✓</td><td class="win">Rural ✓</td><td class="win">Rural ✓</td><td class="win">Rural ✓</td></tr>
+      <tr><td><strong>Dallas Proximity</strong></td><td class="win">1 hour — primary buyer market</td><td class="lose">Not in Dallas catchment area</td><td class="lose">Not in Dallas area</td><td class="lose">Uvalde — different market</td></tr>
+      <tr><td><strong>Market Demand Evidence</strong></td><td class="win">233 homes sold, $650M+ verified</td><td class="lose">Projected demand</td><td class="lose">Not disclosed</td><td class="tie">3,414 jobs projected — different metric</td></tr>
+      <tr><td><strong>EB5 United Track Record</strong></td><td class="win">800+ I-526E, 510+ I-829</td><td class="lose">EB5AN — 0 I-829 approvals</td><td class="lose">CanAm — slower rural pivot</td><td class="win">Same platform</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="page" data-tab="battlecards">
+  <div class="sh"><h2>Long Cove Sales Battlecards</h2><div class="line"></div><div class="badge">Lifestyle Community / Texas Market Segment</div></div>
+  <div class="bc-grid">
+    <div class="bc"><div class="bc-name">EB5AN <span style="background:#fee2e2;color:#c0392b;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:8px;">HIGH THREAT</span><br><small>Lakeview Landing (TX) — same state</small></div>
+      <div class="their-pitch">"25 approved projects, 700+ rural I-526E approvals. Lakeview Landing is a residential community in Texas."</div>
+      <div style="margin-top:14px;"><div class="ci-row-title">Long Cove Counter</div>
+        <div class="ci-row-body"><strong>Operating community vs. under-construction residential.</strong> Lakeview Landing is a new construction residential project. Long Cove has been operating since 2012 with $650M+ in actual sales — you can visit, see the homes, talk to residents. For risk-averse investors, an operating asset with a proven sales record is categorically less risky than a new construction project with projected demand.<br><br><strong>Golf + lake lifestyle is differentiated.</strong> Lakeview Landing is a residential development. Long Cove is a membership lifestyle community with golf, lake, club amenities — a meaningfully different investor story and exit pathway.</div>
+      </div>
+    </div>
+    <div class="bc"><div class="bc-name">CanAm <span style="background:#fef3c7;color:#d97706;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:8px;">MODERATE THREAT</span><br><small>Residential projects</small></div>
+      <div class="their-pitch">"39-year track record, trusted brand globally, multiple successful EB-5 completions and repayments."</div>
+      <div style="margin-top:14px;"><div class="ci-row-title">Long Cove Counter</div>
+        <div class="ci-row-body"><strong>The project track record matters as much as the firm track record.</strong> CanAm's 39-year history is at the firm level. Long Cove's $650M+ and 233+ homes is at the asset level — the specific community where the EB-5 capital is deployed. Investors should ask both: "Is the firm trusted?" and "Is this specific asset proven?" Long Cove wins both questions.<br><br><strong>Texas market fundamentals.</strong> CanAm's residential projects are spread across markets. Long Cove is specifically positioned for the Dallas second-home market — one of the strongest in the country, with a structural demand base that is both large and growing.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" data-tab="country">
+  <div class="sh"><h2>Long Cove — Country Targeting</h2><div class="line"></div><div class="badge">Primary: India (Dallas H-1B) · China · Vietnam</div></div>
+  <div class="ci-grid">
+    <div class="ci-card"><div class="ci-hdr">🇮🇳 India <span style="font-size:11px;font-weight:600;">Dallas H-1B corridor — highest priority</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why Long Cove Works</div><div class="ci-row-body">Dallas-Fort Worth has the second-largest Indian-American H-1B population in the US (after Bay Area). Long Cove is one hour away. Rural TEA = zero retrogression + AOS concurrent filing. For an Indian H-1B engineer or executive in Plano, Richardson, or Irving who knows Cedar Creek Lake as a weekend destination — Long Cove is the most tangible, locally familiar EB-5 investment story available. They can drive there before they sign.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Rural TEA, AOS-eligible, one hour from Dallas — and you can visit the community before you invest. 233+ homes already sold. Zero retrogression risk."</div></div></div>
+    </div>
+    <div class="ci-card"><div class="ci-hdr">🇨🇳 China <span style="font-size:11px;font-weight:600;">Texas real estate familiar · Rural backlog bypass</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why Long Cove Works</div><div class="ci-row-body">Chinese investors in Dallas (a significant Chinese-American community) already know Cedar Creek Lake. The $650M+ in real sales is a credibility signal for Chinese investors who distrust projected figures. The golf + lake + community lifestyle maps to Chinese HNW family preferences. Rural TEA bypasses the 10-year unreserved backlog.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Dallas's proven lakefront golf community — $650M+ in real sales since 2012 — Rural TEA bypasses China's 10-year backlog."</div></div></div>
+    </div>
+    <div class="ci-card"><div class="ci-hdr">🇻🇳 Vietnam <span style="font-size:11px;font-weight:600;">Texas business community · Industrial familiarity</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why Long Cove Works</div><div class="ci-row-body">Houston and Dallas have large Vietnamese-American communities. Texas's business narrative (no state income tax, economic growth) resonates with Vietnamese business investors. Long Cove's golf + lakefront lifestyle appeals to Vietnamese HNW family values of outdoor recreation and community. No retrogression risk for Vietnamese nationals — fastest path to green card.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Texas's proven lakefront golf community — one hour from Dallas — Rural TEA, $650M+ in real sales, 2–3 year green card timeline for Vietnamese investors."</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" data-tab="monitor">
+  <div class="sh"><h2>Competitor Activity — Long Cove Context</h2><div class="line"></div></div>
+  <p style="font-size:13px;color:var(--gray-text);margin-bottom:20px;">Long Cove competes primarily against EB5AN (Lakeview Landing) in the Texas market and CanAm nationally in the residential/community segment. The Dallas H-1B community is the highest-priority channel.</p>
+  <div style="padding:18px 22px;background:var(--off);border:1px solid var(--gray-light);border-radius:10px;margin-bottom:20px;">
+    <strong>Key signals to watch:</strong>
+    <ul style="margin-top:10px;padding-left:18px;line-height:2;">
+      <li>EB5AN marketing activity in DFW metro (events, webinars targeting Indian tech community)</li>
+      <li>Long Cove new home sales data — real sales pace is the #1 competitive advantage to publicize</li>
+      <li>DFW Indian immigration attorney network — who is already referring to EB5AN vs. open to Long Cove</li>
+      <li>Any new Texas rural EB-5 project launches from CanAm or CMB</li>
+    </ul>
+  </div>
+  <p style="font-size:12px;color:var(--gray-mid);">For full firm-level competitor activity matrix, see the TIH project profile → Activity Monitor tab.</p>
+</div>
+
+</div><!-- /main -->
+</div><!-- /proj-longcove -->
+
+<!-- ══════════════════════════════════════════
+     PROJECT PANE: TETON OUTING CLUB — DRIGGS, ID
+══════════════════════════════════════════ -->
+<div class="proj-pane" id="proj-teton" data-info="Rural TEA · Driggs, ID">
+<div class="main">
+
+<div class="page active" data-tab="overview">
+  <div class="sh"><h2>Teton Outing Club — Driggs, Idaho</h2><div class="line"></div><div class="badge">Rural TEA · Luxury Mountain Townhomes</div></div>
+  <div class="exec-box" style="margin-bottom:28px;">
+    <div class="exec-label">PROJECT OVERVIEW</div>
+    <p>Teton Outing Club is a boutique luxury townhome development in Driggs, Idaho — Teton Valley — adjacent to Grand Targhee Resort and within easy reach of Jackson Hole, Yellowstone National Park, and Grand Teton National Park. Developer <strong style="color:var(--gold-light);">Cardinal Lands</strong> is delivering <strong style="color:var(--gold-light);">30 luxury townhomes averaging 2,600 sq ft (3–5 bedrooms)</strong> at prices <strong style="color:var(--gold-light);">70–80% below Jackson Hole</strong> for the same mountain living experience. Construction began Q4 2024 with completion targeted for early 2027. The first I-526E was approved in <strong style="color:var(--gold-light);">4 months and 11 days</strong> — the second-fastest in EB5 United's portfolio. Both I-956F and I-526E are USCIS-approved.</p>
+  </div>
+  <div class="stat-grid" style="margin-bottom:28px;">
+    <div class="stat-card"><div class="stat-label">First I-526E Approval</div><div class="stat-val">4mo 11d</div><div class="stat-sub">2nd fastest in EB5U portfolio</div></div>
+    <div class="stat-card"><div class="stat-label">Total Townhomes</div><div class="stat-val">30</div><div class="stat-sub">Avg 2,600 sqft · 3–5 BR</div></div>
+    <div class="stat-card"><div class="stat-label">Price vs. Jackson Hole</div><div class="stat-val">70–80%</div><div class="stat-sub">Lower cost, same experience</div></div>
+    <div class="stat-card"><div class="stat-label">Completion</div><div class="stat-val">Early 2027</div><div class="stat-sub">Construction began Q4 2024</div></div>
+    <div class="stat-card"><div class="stat-label">USCIS Status</div><div class="stat-val" style="font-size:16px;">I-956F + I-526E Approved</div><div class="stat-sub">Both approvals in hand</div></div>
+  </div>
+  <div class="sh" style="margin-bottom:16px;"><h3 style="font-size:15px;">Competitive Position</h3><div class="line"></div></div>
+  <div class="dm-row"><div class="dm-cell dm-hdr">Factor</div><div class="dm-cell dm-hdr">Teton Outing Club Advantage</div><div class="dm-cell dm-hdr">Competitor Gap</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Processing Speed</strong></div><div class="dm-cell" style="color:var(--green);">4 months 11 days — 2nd fastest I-526E in EB5U portfolio (both I-956F + I-526E approved)</div><div class="dm-cell">Civitas Silverthorne — newer rural offering, limited processing data; EB5AN — project registration ≠ I-526E speed</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Value vs. Jackson Hole</strong></div><div class="dm-cell" style="color:var(--green);">Same mountain living experience at 70–80% lower price point — compelling lifestyle story</div><div class="dm-cell">Jackson Hole-adjacent projects don't exist in the rural EB-5 market at this price point</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>National Park Proximity</strong></div><div class="dm-cell" style="color:var(--green);">Yellowstone, Grand Teton, Jackson Hole — three iconic US destinations within easy reach</div><div class="dm-cell">Most mountain resort EB-5 projects have one anchor; Teton has three</div></div>
+  <div class="dm-row"><div class="dm-cell"><strong>Project Scale</strong></div><div class="dm-cell" style="color:var(--green);">30 units = concentrated, lower-risk job creation base; no large-scale execution risk</div><div class="dm-cell">Large resort/masterplan projects carry execution complexity and construction timeline risk</div></div>
+  <div style="margin-top:28px;padding:18px 22px;background:var(--navy);border-radius:10px;color:var(--white);">
+    <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold-light);margin-bottom:8px;">One-Sentence Investor Pitch</div>
+    <div style="font-weight:700;font-size:15px;line-height:1.5;">"Teton Outing Club is 30 luxury townhomes near Yellowstone and Grand Teton — at 70–80% of Jackson Hole prices — Rural TEA with a 4-month 11-day I-526E approval record and both USCIS approvals already in hand."</div>
+  </div>
+</div>
+
+<div class="page" data-tab="matchup">
+  <div class="sh"><h2>Teton Outing Club vs. Competing Mountain Residential Projects</h2><div class="line"></div><div class="badge">Asset Class: Boutique Mountain Luxury Residential</div></div>
+  <div style="overflow-x:auto;"><table class="matchup">
+    <thead><tr><th>Criteria</th><th style="background:#5a3e1b;color:#fff;">Teton Outing Club<br><small>EB5U · Driggs ID</small></th><th>Sugar Mountain<br><small>Peachtree · NC</small></th><th>Silverthorne<br><small>Civitas · CO</small></th><th>YC Phase II<br><small>EB5U · Big Sky MT</small></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Asset Class</strong></td><td class="win">Boutique townhomes (30 units)</td><td>Resort residential</td><td>Mountain residential</td><td>Ultra-luxury private club</td></tr>
+      <tr><td><strong>First I-526E</strong></td><td class="win">4 months 11 days ✓</td><td class="lose">Not disclosed</td><td class="lose">Not disclosed</td><td class="win">3.9 months (EB5U)</td></tr>
+      <tr><td><strong>National Park Proximity</strong></td><td class="win">Yellowstone + Grand Teton + Jackson Hole</td><td>Blue Ridge Parkway</td><td>Rocky Mountain NP area</td><td>Yellowstone adjacent</td></tr>
+      <tr><td><strong>TEA Type</strong></td><td class="win">Rural ✓</td><td class="win">Rural + HUA ✓</td><td class="win">Rural ✓</td><td class="win">Rural ✓</td></tr>
+      <tr><td><strong>Price vs. Premium Market</strong></td><td class="win">70–80% below Jackson Hole</td><td>~–12% vs. market est.</td><td>Not disclosed</td><td>Premium pricing at premium brand</td></tr>
+      <tr><td><strong>USCIS Approvals</strong></td><td class="win">I-956F + I-526E both approved</td><td class="lose">I-526E stage</td><td class="lose">I-526E stage</td><td class="win">I-526E approved (EB5U)</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="page" data-tab="battlecards">
+  <div class="sh"><h2>Teton Outing Club Sales Battlecards</h2><div class="line"></div><div class="badge">Boutique Mountain Residential Segment</div></div>
+  <div class="bc-grid">
+    <div class="bc"><div class="bc-name">Peachtree <span style="background:#fef3c7;color:#d97706;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:8px;">MODERATE THREAT</span><br><small>Sugar Mountain NC — resort residential</small></div>
+      <div class="their-pitch">"Institutional real estate firm with 500+ transactions, $10B+ in experience. Sugar Mountain is a rural TEA resort residential project in NC."</div>
+      <div style="margin-top:14px;"><div class="ci-row-title">Teton Counter</div>
+        <div class="ci-row-body"><strong>National park proximity is not comparable.</strong> Sugar Mountain is in western North Carolina. Teton Outing Club is adjacent to Yellowstone, Grand Teton, and Jackson Hole — three of the most iconic US outdoor destinations. For investors choosing a lifestyle story, the destination matters.<br><br><strong>Processing speed is documented.</strong> Teton Outing Club has a 4-month 11-day I-526E approval on record. Peachtree does not publish comparable I-526E processing data for Sugar Mountain. EB5 United's platform track record (800+ I-526E, 510+ I-829) is verifiable; Peachtree's EB-5 track record is limited.</div>
+      </div>
+    </div>
+    <div class="bc"><div class="bc-name">Civitas <span style="background:#fef3c7;color:#d97706;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:8px;">MODERATE THREAT</span><br><small>Silverthorne CO — mountain residential</small></div>
+      <div class="their-pitch">"Institutional-grade rural TEA mountain residential in Colorado's ski corridor — experienced developer."</div>
+      <div style="margin-top:14px;"><div class="ci-row-title">Teton Counter</div>
+        <div class="ci-row-body"><strong>Idaho Teton Valley vs. Colorado ski corridor.</strong> Colorado ski markets are saturated and well-served by luxury real estate options. Teton Valley (Driggs, ID) offers 70–80% pricing discount vs. Jackson Hole for the same Teton mountain experience — a genuine value arbitrage that Colorado does not offer.<br><br><strong>EB5 United platform vs. Civitas newer rural offering.</strong> Civitas is newer to rural EB-5. EB5 United has the deepest rural TEA processing track record in the market. The platform matters.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" data-tab="country">
+  <div class="sh"><h2>Teton Outing Club — Country Targeting</h2><div class="line"></div><div class="badge">Primary: China · South Korea · India (AOS)</div></div>
+  <div class="ci-grid">
+    <div class="ci-card"><div class="ci-hdr">🇨🇳 China <span style="font-size:11px;font-weight:600;">Yellowstone brand · Rural backlog bypass</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why Teton Works</div><div class="ci-row-body">Yellowstone National Park is one of the most recognized US destinations among Chinese tourists and HNW families. The Teton Outing Club's proximity to Yellowstone, Grand Teton, and Jackson Hole creates a geographically iconic story. Rural TEA bypasses China's 10-year backlog. The 30-unit boutique scale is a risk-mitigation signal for investors who have seen large-scale projects struggle.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"30 luxury townhomes near Yellowstone — Rural TEA bypasses China's 10-year backlog — 4-month 11-day I-526E approval record — both USCIS approvals already in hand."</div></div></div>
+    </div>
+    <div class="ci-card"><div class="ci-hdr">🇰🇷 South Korea <span style="font-size:11px;font-weight:600;">Mountain lifestyle + national park affinity</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why Teton Works</div><div class="ci-row-body">Korean HNW families have strong affinity for national park-adjacent mountain living. Proximity to three iconic US landmarks (Yellowstone, Grand Teton, Jackson Hole) is a compelling family lifestyle story. The 70–80% price discount vs. Jackson Hole resonates with value-conscious Korean investors who want quality without overpaying. No retrogression for Korean nationals.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Jackson Hole quality at 70–80% of the price — near Yellowstone, Grand Teton, and the Tetons — Rural TEA with a 4-month I-526E approval record."</div></div></div>
+    </div>
+    <div class="ci-card"><div class="ci-hdr">🇮🇳 India <span style="font-size:11px;font-weight:600;">AOS + boutique low-risk project</span></div>
+      <div class="ci-body"><div class="ci-row"><div class="ci-row-title">Why Teton Works</div><div class="ci-row-body">For Indian H-1B investors, the combination of Rural TEA (zero retrogression + AOS concurrent filing) and a small 30-unit project with both USCIS approvals already in hand creates the lowest-risk EB-5 entry point available. The 4-month 11-day I-526E processing record is a powerful risk-reduction signal for investors who need AOS filed immediately to maintain immigration status.</div></div>
+      <div class="ci-row"><div class="ci-row-title">Pitch</div><div class="ci-row-body" style="font-weight:700;color:var(--navy);">"Rural TEA + AOS-eligible + I-956F + I-526E already approved — the fastest, lowest-risk path for Indian H-1B investors who need to act now."</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" data-tab="monitor">
+  <div class="sh"><h2>Competitor Activity — Teton Outing Club Context</h2><div class="line"></div></div>
+  <p style="font-size:13px;color:var(--gray-text);margin-bottom:20px;">Teton Outing Club's primary competitive set is mountain luxury residential projects — Peachtree Sugar Mountain and Civitas Silverthorne. The boutique scale (30 units) means sales can close quickly — processing speed and USCIS approval record are the key marketing messages.</p>
+  <div style="padding:18px 22px;background:var(--off);border:1px solid var(--gray-light);border-radius:10px;margin-bottom:20px;">
+    <strong>Key signals to watch:</strong>
+    <ul style="margin-top:10px;padding-left:18px;line-height:2;">
+      <li>Peachtree Sugar Mountain marketing activity — especially in Korean and Chinese channels</li>
+      <li>Civitas Silverthorne sales pace and any new CO mountain project launches</li>
+      <li>Teton Valley ID real estate market data — price appreciation vs. Jackson Hole is the core value story</li>
+      <li>Construction milestones at Teton Outing Club — early 2027 completion creates urgency windows</li>
+      <li>Additional I-526E approvals on Teton Outing Club — each new approval is a marketing event</li>
+    </ul>
+  </div>
+  <p style="font-size:12px;color:var(--gray-mid);">For full firm-level competitor activity matrix, see the TIH project profile → Activity Monitor tab.</p>
+</div>
+
+</div><!-- /main -->
+</div><!-- /proj-teton -->
+
+<!-- PROJECT PANE: NEW (empty state) -->
+<div class="proj-pane" id="proj-new">
+  <div class="main">
+    <div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <h2>Add a New Project Profile</h2>
+      <p>Each EB5 United project gets its own competitor intelligence profile — overview, project match-up table, sales battlecards, country intel, and activity monitor — all scoped to that project's asset class, TEA type, and target investor markets.</p>
+      <div class="empty-steps">
+        <h3>How to Set Up a New Project</h3>
+        <div class="empty-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Gather project basics</strong>Project name, location, TEA type (Rural / HUA / Non-TEA), investment minimum, projected jobs, job buffer %, operator name, target raise, timeline.</div>
+        </div>
+        <div class="empty-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Identify direct competitors</strong>Which active projects from EB5AN, Peachtree, CanAm, CMB, Civitas, EB5 Capital compete for the same investor pool? Same TEA type, same source countries, same asset class?</div>
+        </div>
+        <div class="empty-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Brief the analytics agent</strong>Paste project details + competitor list into the analytics agent. It will generate the full Overview, Match-Up table, Battlecards, Country Intel, and Activity Monitor tabs for the new project.</div>
+        </div>
+        <div class="empty-step">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>Add the project pill above</strong>Once the profile is built, add a new <code>proj-pill</code> button to the switcher bar and a matching <code>proj-pane</code> section to this file.</div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--gray-mid);">Current active projects: <strong style="color:var(--navy);">TIH — Texas Infrastructure Holdings (Uvalde, TX)</strong></p>
+    </div>
+  </div>
+</div><!-- /proj-new -->
+
+<script>
+  function show(name, btn) {
+    var activePane = document.querySelector('.proj-pane.active');
+    if (!activePane) return;
+    activePane.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('#main-tabs .tab').forEach(b => b.classList.remove('active'));
+    var target = activePane.querySelector('.page[data-tab="' + name + '"]');
+    if (target) target.classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function switchProject(id, btn) {
+    document.querySelectorAll('.proj-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.proj-pill, .proj-add').forEach(b => b.classList.remove('active'));
+    var pane = document.getElementById('proj-' + id);
+    pane.classList.add('active');
+    btn.classList.add('active');
+
+    var tabs = document.getElementById('main-tabs');
+    var dateEl = document.getElementById('hdr-date');
+    if (id === 'new') {
+      tabs.style.opacity = '0.3';
+      tabs.style.pointerEvents = 'none';
+      dateEl.innerHTML = 'Add a project to<br><span style="color:var(--gold-light);font-weight:700;">get started</span>';
+    } else {
+      tabs.style.opacity = '';
+      tabs.style.pointerEvents = '';
+      var info = pane.dataset.info || 'Rural TEA';
+      dateEl.innerHTML = 'Updated April 27, 2026<br><span style="color:var(--gold-light);font-weight:700;">' + info + '</span>';
+      show('overview', tabs.querySelector('.tab'));
+    }
+  }
+</script>
+</body>
+</html>
